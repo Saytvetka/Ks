@@ -1,0 +1,21 @@
+{
+  "name": "panov_bags",
+  "handle": "panov_bags",
+  "type": "Сумки и аксессуары из натуральной кожи",
+  "city": "[вставить город]",
+  "address": "[вставить адрес]",
+  "phone": "[вставить телефон]",
+  "hours": "[вставить часы]",
+  "messengers": { "instagram": "https://instagram.com/panov_bags" },
+  "services": [
+    { "name": "Сумки", "price_from": "[вставить]", "note": "[вставить]" },
+    { "name": "Ранцы", "price_from": "[вставить]", "note": "[вставить]" },
+    { "name": "Аксессуары", "price_from": "[вставить]", "note": "[вставить]" }
+  ],
+  "catalog": [
+    { "name": "[вставить позицию]", "price": "[вставить]", "photo": "[фото работы]" }
+  ],
+  "reviews": [],
+  "about": ["Кожаные сумки ручной работы", "Вещи, которые служат годами"],
+  "price_source": "Instagram @panov_bags, скриншот 29.11.2026"
+}

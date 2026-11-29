@@ -1,0 +1,17 @@
+# Описание сервиса для Render (Blueprint). Тариф Free выставлен явно:
+# после создания всё равно проверь в Settings → Instance Type, что стоит Free.
+services:
+  - type: web
+    name: ks-client-search
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PASSWORD_HASH
+        sync: false
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "shinomontazh",
+    "name": "Шиномонтаж",
+    "osm": [
+      "[\"shop\"=\"tyres\"]",
+      "[\"shop\"=\"car_repair\"]"
+    ],
+    "keep": [
+      { "tag": "shop", "eq": "tyres" },
+      { "tag": "service:vehicle:tyres", "eq": "yes" },
+      { "tag": "service:vehicle:wheels", "eq": "yes" },
+      { "tag": "name", "match": "шин|колёс|колес|tyre|tire" }
+    ]
+  }
+]

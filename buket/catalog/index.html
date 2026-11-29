@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Каталог — [вставить название]</title>
+<style>
+:root{--bg:#f6f1e8;--surface:#fffdf8;--ink:#1d2a22;--muted:#56625a;--green:#1f4a33;--green-2:#2d6a4a;--line:#e2d9c8;--ph-bg:#fff1a8;--ph-ink:#5a4300;--err:#a3261b;--radius:14px;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@view-transition{navigation:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:hidden}
+img{max-width:100%}
+a{color:var(--green)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em;color:var(--green)}
+h1{font-size:clamp(2rem,7vw,3.4rem)}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.ph{background:var(--ph-bg);color:var(--ph-ink);outline:2px dashed #d4a800;outline-offset:1px;border-radius:4px;padding:0 .25em;font-weight:600;overflow-wrap:anywhere}
+.plate{background:var(--green);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.plate .ph{color:var(--ph-ink)}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font-family:var(--serif);font-size:1.3rem;font-weight:600;text-decoration:none;color:var(--green);min-height:48px;display:flex;align-items:center;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--green);background:var(--green);color:#fff;font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--green-2);border-color:var(--green-2)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover{background:#e9efe9}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c98a00;outline-offset:2px}
+.menu-btn{display:none}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500}
+.nav a:hover{background:#ece6da}
+.nav a[aria-current=page]{background:var(--green);color:#fff}
+.nav .close{display:none}
+.scrim{display:none}
+@media (max-width:1023.98px){
+ .js .menu-btn{display:inline-flex}
+ .js .nav{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);background:var(--surface);box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:16px;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;z-index:40;overflow-y:auto}
+ .js .nav.open{transform:none;visibility:visible;transition:transform .25s ease}
+ .js .nav ul{flex-direction:column;margin-top:8px}
+ .js .nav .close{display:inline-flex;margin-left:auto}
+ .js .nav-head{display:flex}
+ .js .scrim{display:block;position:fixed;inset:0;background:rgba(20,30,24,.45);z-index:30}
+ html:not(.js) .top .wrap{flex-wrap:wrap;padding-bottom:8px}
+ html:not(.js) .nav ul{flex-wrap:wrap}
+}
+.nav-head{display:none}
+.back{display:inline-flex;align-items:center;min-height:48px;margin:16px 0 0;font-weight:600;text-decoration:none}
+main{display:block}
+section{padding:48px 0}
+.hero{padding:40px 0 48px}
+.order{background:var(--green);color:#fff;border-radius:24px;padding:32px 22px;display:grid;gap:20px}
+.order h1,.order h2{color:#fff}
+.order p{color:#e3ece5;font-size:1.1rem;max-width:36em}
+.order .btn{background:#fff;color:var(--green);border-color:#fff;font-size:1.1rem;justify-self:start}
+.order .btn:hover{background:#f1ede4}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.cat{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.grid.cat{grid-template-columns:repeat(4,1fr)}.grid.three{grid-template-columns:repeat(3,1fr)}.order{padding:48px;grid-template-columns:1.4fr 1fr;align-items:end}}
+.photo{aspect-ratio:4/5;border:2px dashed #c9bda6;border-radius:12px;background:repeating-linear-gradient(135deg,#efe7d8 0 12px,#f6f0e4 12px 24px);display:flex;align-items:center;justify-content:center;margin-bottom:14px;padding:12px;text-align:center}
+.price{font-weight:700;color:var(--green)}
+.info dt{font-weight:700;color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;margin-top:14px}
+.info dd{margin:2px 0 0;font-size:1.1rem}
+ul.facts{padding-left:1.2em;margin:0}
+footer.bottom{background:#1a2b21;color:#d9e2db;padding:36px 0 28px;margin-top:24px}
+footer.bottom a{color:#fff;display:inline-flex;align-items:center;min-height:48px}
+footer.bottom ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
+footer.bottom .ph{color:var(--ph-ink)}
+.small{font-size:.9rem;color:var(--muted)}
+footer .small{color:#aebbb2}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}.js .reveal{opacity:1;transform:none}}
+blockquote{margin:0}
+.stars{color:#b07d00;letter-spacing:2px}
+/* форма */
+.steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 20px;flex-wrap:wrap}
+.steps li{flex:1 1 0;min-width:0;padding:10px 12px;border-radius:10px;background:#ece6da;font-size:.9rem;font-weight:600;color:var(--muted)}
+.steps li[aria-current=step]{background:var(--green);color:#fff}
+fieldset{border:0;padding:0;margin:0 0 8px;min-width:0}
+legend{font-family:var(--serif);font-size:1.4rem;color:var(--green);font-weight:600;margin-bottom:12px;padding:0}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--green);background:#eef4ef}
+.opt input{width:22px;height:22px;accent-color:var(--green);flex:none}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+.opt-note{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=datetime-local],select,textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit}
+textarea{min-height:100px;resize:vertical}
+.err{color:var(--err);font-weight:600;margin:6px 0 0;font-size:.95rem}
+[aria-invalid=true]{border-color:var(--err) !important}
+.form-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.budget-note{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="plate">Макет для <span class="ph">[вставить название]</span> — не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ph">[вставить название]</span></a>
+<button class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+<nav class="nav" id="nav" aria-label="Разделы сайта">
+<div class="nav-head"><button class="btn ghost close" type="button" aria-label="Закрыть меню">✕</button></div>
+<ul><li><a href="../index.html">Главная</a></li><li><a href="../catalog/index.html" aria-current="page">Каталог</a></li><li><a href="../zakaz/index.html">Заказать букет</a></li><li><a href="../otzyvy/index.html">Отзывы</a></li></ul>
+</nav>
+<div class="scrim" hidden></div>
+</div></header>
+<div class="wrap"><a class="back" href="../index.html">← Назад</a></div><main>
+<section><div class="wrap">
+<h1 class="reveal">Каталог</h1>
+<p class="reveal">Букеты и композиции <span class="ph">[вставить название]</span>. Цены — <span class="ph">[вставить источник и дату проверки]</span>.</p>
+<div class="grid cat"><article class="card reveal"><div class="photo"><span class="ph">[фото букета]</span></div>
+<h3><span class="ph">[вставить букет]</span></h3><p class="price"><span class="ph">[вставить цену]</span></p>
+<a class="btn ghost" href="../zakaz/index.html">Заказать</a></article><article class="card reveal"><div class="photo"><span class="ph">[фото букета]</span></div>
+<h3><span class="ph">[вставить букет]</span></h3><p class="price"><span class="ph">[вставить цену]</span></p>
+<a class="btn ghost" href="../zakaz/index.html">Заказать</a></article><article class="card reveal"><div class="photo"><span class="ph">[фото букета]</span></div>
+<h3><span class="ph">[вставить букет]</span></h3><p class="price"><span class="ph">[вставить цену]</span></p>
+<a class="btn ghost" href="../zakaz/index.html">Заказать</a></article><article class="card reveal"><div class="photo"><span class="ph">[фото букета]</span></div>
+<h3><span class="ph">[вставить букет]</span></h3><p class="price"><span class="ph">[вставить цену]</span></p>
+<a class="btn ghost" href="../zakaz/index.html">Заказать</a></article></div>
+<p class="reveal" style="margin-top:24px"><a class="btn" href="../zakaz/index.html">Заказать букет</a></p>
+</div></section>
+</main>
+<footer class="bottom"><div class="wrap">
+<ul><li><a href="../index.html">Главная</a></li><li><a href="../catalog/index.html">Каталог</a></li><li><a href="../zakaz/index.html">Заказать букет</a></li><li><a href="../otzyvy/index.html">Отзывы</a></li></ul>
+<p><span class="ph">[вставить название]</span> · Цветочный магазин · <span class="ph">[вставить город]</span></p>
+<p><span class="ph">[вставить адрес]</span> · <span class="ph">[вставить телефон]</span></p>
+<p class="small">Макет — не для публикации.</p>
+</div></footer>
+<script>
+(function(){
+ var d=document,h=d.documentElement;h.classList.add('js');
+ var btn=d.querySelector('.menu-btn'),nav=d.getElementById('nav'),scrim=d.querySelector('.scrim');
+ function close(){if(!nav)return;nav.classList.remove('open');scrim.hidden=true;btn.setAttribute('aria-expanded','false');d.body.style.overflow='';}
+ function open(){nav.classList.add('open');scrim.hidden=false;btn.setAttribute('aria-expanded','true');d.body.style.overflow='hidden';var c=nav.querySelector('.close');if(c)c.focus();}
+ if(btn&&nav){btn.addEventListener('click',function(){nav.classList.contains('open')?close():open();});
+  nav.querySelector('.close').addEventListener('click',function(){close();btn.focus();});
+  scrim.addEventListener('click',close);
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){close();btn.focus();}});
+  window.matchMedia('(min-width:1024px)').addEventListener('change',function(m){if(m.matches)close();});}
+ var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=d.querySelectorAll('.reveal');
+ if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+ else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}
+ d.querySelectorAll('[data-copy]').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){var v=b.getAttribute('data-copy'),l=b.textContent;
+  function done(){b.textContent='Телефон скопирован';setTimeout(function(){b.textContent=l;},1800);}
+  if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,function(){});}});});
+ d.querySelectorAll('a.back').forEach(function(a){a.addEventListener('click',function(e){try{if(d.referrer&&new URL(d.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){} });});
+})();
+</script>
+</body></html>

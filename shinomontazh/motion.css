@@ -1,0 +1,80 @@
+/* Общие анимации макетов. Анимируются только transform и opacity.
+   Всё движение включается классом .js на <html> и выключается при prefers-reduced-motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: mo-fade-out .25s ease both; }
+  ::view-transition-new(root) { animation: mo-fade-in .25s ease both; }
+}
+
+@keyframes mo-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes mo-fade-out { from { opacity: 1 } to { opacity: 0 } }
+
+/* Линия загрузки: видна, только если страница грузится дольше 300 мс */
+.mo-progress {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100;
+  background: var(--accent, #F5B800);
+  transform: scaleX(0); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+}
+html.mo-loading .mo-progress { opacity: 1; transform: scaleX(.7); transition: transform 2s cubic-bezier(.1,.6,.2,1), opacity .2s; }
+html.mo-loaded .mo-progress { opacity: 0; transform: scaleX(1); transition: transform .2s, opacity .3s .2s; }
+
+/* Кнопки и ссылки: подчёркивание растёт слева направо */
+.mo-line { position: relative; }
+.mo-line::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mo-line::after { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) { .mo-line:hover::after, .mo-line:focus-visible::after { transform: scaleX(1); } }
+  .mo-press { transition: transform .12s ease; }
+  @media (hover: none) { .mo-press:active { transform: scale(.97); } }
+
+  /* Затухание при переходе там, где нет View Transitions */
+  html.js.mo-no-vt body { animation: mo-fade-in .25s ease both; }
+  html.js.mo-leaving body { opacity: 0; transition: opacity .25s ease; }
+
+  /* Заголовок по строкам: строка выезжает из-под тонкой линии */
+  html.js .mo-lines .mo-row { display: block; overflow: hidden; padding-bottom: .06em; position: relative; }
+  html.js .mo-lines .mo-row > span { display: inline-block; transform: translateY(105%); animation: mo-rise .6s cubic-bezier(.23,1,.32,1) forwards; }
+  html.js .mo-lines .mo-row::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: 0 50%;
+    animation: mo-rule .6s cubic-bezier(.23,1,.32,1) forwards, mo-fade-out .4s ease forwards;
+  }
+  html.js .mo-lines .mo-row:nth-child(2) > span, html.js .mo-lines .mo-row:nth-child(2)::after { animation-delay: .12s, .72s; }
+  html.js .mo-lines .mo-row:nth-child(3) > span, html.js .mo-lines .mo-row:nth-child(3)::after { animation-delay: .24s, .84s; }
+  html.js .mo-lines .mo-row:nth-child(1)::after { animation-delay: 0s, .6s; }
+
+  /* Появление блоков: проявление и сдвиг на 16 px */
+  html.js .mo-reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.23,1,.32,1); }
+  html.js .mo-reveal.mo-in { opacity: 1; transform: none; }
+
+  /* Где есть view(): блок двигается вместе с прокруткой */
+  @supports (animation-timeline: view()) {
+    html.js.mo-scroll-tl .mo-reveal { transition: none; opacity: 1; transform: none; animation: mo-scroll-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+
+@keyframes mo-rise { to { transform: translateY(0); } }
+@keyframes mo-rule { to { transform: scaleX(1); } }
+@keyframes mo-scroll-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Меню на телефоне */
+.mo-menu { position: fixed; inset: 0; z-index: 60; visibility: hidden; }
+.mo-menu-shade { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; }
+.mo-menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 360px); transform: translateX(100%); overflow-y: auto; }
+.mo-menu.is-open { visibility: visible; }
+.mo-menu.is-open .mo-menu-shade { opacity: 1; }
+.mo-menu.is-open .mo-menu-panel { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mo-menu { transition: visibility 0s .35s; }
+  .mo-menu.is-open { transition: visibility 0s; }
+  .mo-menu-shade { transition: opacity .35s ease; }
+  .mo-menu-panel { transition: transform .35s cubic-bezier(.23,1,.32,1); }
+}
+
+/* Фирменная деталь A: колесо поворачивается вместе с прокруткой (угол задаёт motion.js) */
+.mo-wheel { transform: rotate(var(--mo-turn, 0deg)); will-change: transform; }

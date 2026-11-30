@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>{{name_plain}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+{{shapka}}
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="kicker">{{eyebrow}}</p>
+        <h1>{{name}}</h1>
+        <p class="lead">{{lead}}</p>
+        <div class="cta">
+          <a class="btn" href="menu/index.html">Смотреть меню</a>
+          <a class="btn ghost" href="predzakaz/index.html">Сделать предзаказ</a>
+        </div>
+      </div>
+      <aside class="info-card" aria-label="Коротко: адрес и часы">
+        <dl>
+          <div><dt>Адрес</dt><dd>{{address}}</dd></div>
+          <div><dt>Часы</dt><dd>{{hours}}</dd></div>
+          <div><dt>Телефон</dt><dd>{{phone}}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="o-kofejne" aria-labelledby="h-about">
+    <div class="wrap about-in">
+      <h2 id="h-about">О кофейне</h2>
+      <div>{{about}}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu" aria-labelledby="h-menu">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-menu">Меню</h2><a class="btn ghost" href="menu/index.html">Всё меню</a></div>
+      <div class="menu-grid">{{menu_short}}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="otzyvy" aria-labelledby="h-rev">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-rev">Отзывы</h2></div>
+      <div class="reviews">{{reviews}}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="adres" aria-labelledby="h-place">
+    <div class="wrap place">
+      <div>
+        <h2 id="h-place">Адрес и часы</h2>
+        <dl>
+          <div><dt>Город</dt><dd>{{city}}</dd></div>
+          <div><dt>Адрес</dt><dd>{{address}}</dd></div>
+          <div><dt>Часы</dt><dd>{{hours}}</dd></div>
+        </dl>
+      </div>
+      <div class="actions">
+        <a class="btn" href="{{gis_link}}" rel="noopener">Открыть в 2ГИС</a>
+        {{phone_button}}
+        {{social_buttons}}
+      </div>
+    </div>
+  </section>
+</main>
+{{podval}}
+</body>
+</html>

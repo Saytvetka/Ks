@@ -1,0 +1,21 @@
+{
+  "name": "Brew & Бриошь ☕️ Test",
+  "handle": "test.brew_brioche",
+  "type": "Кофейня",
+  "city": "Тестоград",
+  "address": "пр. Проверочный, 42",
+  "phone": "8 (900) 000-00-03",
+  "hours": ["Пн–Пт 07:30–20:00", "Сб–Вс 09:00–21:00"],
+  "messengers": { "instagram": "", "telegram": "", "whatsapp": "https://wa.me/79000000003" },
+  "theme": "light",
+  "menu": [
+    { "section": "Эспрессо", "items": [ {"name":"Americano","price":"180 ₽"} ] },
+    { "section": "Фильтр", "items": [] },
+    { "section": "Десерты", "items": [ {"name":"Бриошь","price":"190 ₽"} ] },
+    { "section": "Сезонное", "items": [ {"name":"Тыквенный латте","price":"310 ₽"} ] },
+    { "section": "Без кофеина", "items": [ {"name":"Какао","price":"230 ₽"} ] }
+  ],
+  "about": [],
+  "reviews": [],
+  "price_source": "тест"
+}

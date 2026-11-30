@@ -1,0 +1,9 @@
+/* «Крафт»: кремовый фон, терракотовый акцент, заголовки с засечками */
+:root{
+  --bg:#F5EFE6;--surface:#FBF7F0;--surface-2:#EFE6D8;--ink:#2B2118;--muted:#6A5848;
+  --accent:#B5572E;--accent-text:#9C4623;--accent-ink:#FFFFFF;--accent-hover:#9C4623;
+  --line:#E2D5C3;--line-strong:#BFAA92;--plate-bg:#2B2118;--plate-ink:#F5EFE6;
+  --foot-bg:#2B2118;--foot-ink:#E9DFD1;--foot-muted:#B9A893;
+  --head-font:var(--serif);--head-weight:600;--radius:6px;--radius-btn:999px;--card-border:1px solid var(--line);
+  --ph-bg:#FFE27A;--ph-ink:#3D2C00;--ph-line:#C79A00;--err:#A3261B;
+}

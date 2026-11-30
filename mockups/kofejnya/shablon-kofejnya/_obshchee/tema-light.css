@@ -1,0 +1,10 @@
+/* «Минимал»: белый фон, серые блоки, зелёный акцент, без засечек, скругления 12 px */
+:root{
+  --bg:#FFFFFF;--surface:#F3F3F1;--surface-2:#E9E9E6;--ink:#1A1A1A;--muted:#5A5A56;
+  --accent:#2F6B4F;--accent-text:#2F6B4F;--accent-ink:#FFFFFF;--accent-hover:#255640;
+  --line:#E2E2DE;--line-strong:#C4C4BE;--plate-bg:#1A1A1A;--plate-ink:#FFFFFF;
+  --foot-bg:#F3F3F1;--foot-ink:#1A1A1A;--foot-muted:#5A5A56;
+  --head-font:var(--sans);--head-weight:700;--radius:12px;--radius-btn:12px;--card-border:0;
+  --ph-bg:#FFE27A;--ph-ink:#3D2C00;--ph-line:#C79A00;--err:#B3261E;
+}
+h1,h2{letter-spacing:-.02em}

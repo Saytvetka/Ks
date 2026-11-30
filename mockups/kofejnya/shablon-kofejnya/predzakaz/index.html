@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Предзаказ · {{name_plain}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+{{shapka}}
+<main id="main">
+  <div class="wrap">
+    <a class="back" href="../index.html">← Назад</a>
+    <div class="page-head"><p class="kicker">{{eyebrow}}</p><h1>Предзаказ</h1>
+      <p class="lead">Три коротких шага. Заявка в макете никуда не отправляется.</p></div>
+    <div class="form-card">
+      <ol class="steps" aria-label="Шаги">
+        <li aria-current="step">1. Что</li><li>2. Когда</li><li>3. Контакты</li>
+      </ol>
+      <form id="predzakaz" novalidate data-done="../prinyato.html" autocomplete="on">
+        <fieldset data-step="1">
+          <legend>Что хотите заказать?</legend>
+          <div class="opts" role="radiogroup" aria-describedby="err-what">
+            <label class="opt"><input type="radio" name="what" value="drinks"> Напитки</label>
+            <label class="opt"><input type="radio" name="what" value="desserts"> Десерты</label>
+            <label class="opt"><input type="radio" name="what" value="event"> Мероприятие</label>
+            <label class="opt"><input type="radio" name="what" value="other"> Другое</label>
+          </div>
+          <p class="err" id="err-what" role="alert" hidden></p>
+          <label class="f" for="f-comment">Комментарий <span class="hint">необязательно</span></label>
+          <textarea id="f-comment" name="comment" maxlength="500"></textarea>
+        </fieldset>
+        <fieldset data-step="2">
+          <legend>Когда?</legend>
+          <div class="two">
+            <div><label class="f" for="f-date">Дата</label>
+              <input type="date" id="f-date" name="date" aria-describedby="err-date">
+              <p class="err" id="err-date" role="alert" hidden></p></div>
+            <div><label class="f" for="f-time">Время</label>
+              <input type="time" id="f-time" name="time" aria-describedby="err-time">
+              <p class="err" id="err-time" role="alert" hidden></p></div>
+          </div>
+        </fieldset>
+        <fieldset data-step="3">
+          <legend>Как с вами связаться?</legend>
+          <label class="f" for="f-name">Имя</label>
+          <input type="text" id="f-name" name="name" autocomplete="given-name" maxlength="60" aria-describedby="err-name">
+          <p class="err" id="err-name" role="alert" hidden></p>
+          <label class="f" for="f-phone">Телефон <span class="hint">или ник ниже</span></label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="err-phone">
+          <p class="err" id="err-phone" role="alert" hidden></p>
+          <label class="f" for="f-insta">Ник в Instagram</label>
+          <input type="text" id="f-insta" name="insta" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="31" aria-describedby="err-insta">
+          <p class="err" id="err-insta" role="alert" hidden></p>
+        </fieldset>
+        <div class="form-nav">
+          <button type="button" class="btn ghost js-only" id="btn-prev" hidden>← Назад</button>
+          <button type="button" class="btn js-only" id="btn-next" hidden>Дальше</button>
+          <button type="button" class="btn js-only" id="btn-send" hidden>Отправить</button>
+        </div>
+        <noscript><p class="nojs">Без JavaScript заявка не отправляется. Позвоните: {{phone}}</p></noscript>
+      </form>
+    </div>
+  </div>
+</main>
+{{podval}}
+</body>
+</html>

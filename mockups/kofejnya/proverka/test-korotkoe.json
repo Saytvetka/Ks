@@ -1,0 +1,20 @@
+{
+  "name": "Зёрна",
+  "handle": "test_zerna",
+  "type": "Кофейня",
+  "city": "Тестоград",
+  "address": "ул. Тестовая, 1",
+  "phone": "+7 900 000-00-01",
+  "hours": "Ежедневно 08:00–22:00",
+  "messengers": { "instagram": "https://instagram.com/test_zerna", "telegram": "https://t.me/test_zerna", "whatsapp": "https://wa.me/79000000001" },
+  "theme": "warm",
+  "menu": [
+    { "section": "Эспрессо", "items": [ {"name":"Эспрессо","price":"150 ₽"}, {"name":"Капучино","price":"220 ₽","note":"0,3 л"}, {"name":"Флэт уайт с очень длинным названием на овсяном молоке","price":"260 ₽"}, {"name":"Раф","price":"280 ₽"}, {"name":"Латте","price":"240 ₽"}, {"name":"Кортадо","price":"200 ₽"} ] },
+    { "section": "Фильтр", "items": [ {"name":"Воронка","price":""}, {"name":"Аэропресс","price":"[вставить цену]"} ] },
+    { "section": "Десерты", "items": [ {"name":"Чизкейк","price":"290 ₽"} ] },
+    { "section": "Чай", "items": [ {"name":"Улун","price":"200 ₽"} ] }
+  ],
+  "about": ["Тестовая строка один.", "Тестовая строка два."],
+  "reviews": [ {"text":"Тестовый отзыв один.","author":"Тестовый гость","source":"тест"} ],
+  "price_source": "тест"
+}

@@ -1,0 +1,11 @@
+/* «Эспрессо»: тёмный фон, медный акцент, засечки, тонкие разделители */
+:root{
+  --bg:#1B1714;--surface:#221D19;--surface-2:#2A241F;--ink:#EDE4D6;--muted:#B5A894;
+  --accent:#C8925A;--accent-text:#D8A672;--accent-ink:#1B1714;--accent-hover:#D8A672;
+  --line:rgba(237,228,214,.14);--line-strong:rgba(237,228,214,.32);--plate-bg:#C8925A;--plate-ink:#1B1714;
+  --foot-bg:#141110;--foot-ink:#E3D9CA;--foot-muted:#A39783;
+  --head-font:var(--serif);--head-weight:500;--radius:2px;--radius-btn:2px;--card-border:0;
+  --ph-bg:#FFE27A;--ph-ink:#2A1F00;--ph-line:#FFE27A;--err:#FF8A7A;
+  color-scheme:dark;
+}
+.menu-card,.review,.info-card,.form-card{border-top:1px solid var(--line-strong)!important;background:transparent!important}

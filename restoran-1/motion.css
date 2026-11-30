@@ -1,0 +1,107 @@
+/* Общие анимации макетов ресторанов. Анимируются только transform и opacity.
+   Всё движение включается классом .js на <html> и выключается при prefers-reduced-motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: mo-fade-out .25s ease both; }
+  ::view-transition-new(root) { animation: mo-fade-in .25s ease both; }
+}
+
+@keyframes mo-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes mo-fade-out { from { opacity: 1 } to { opacity: 0 } }
+
+/* Линия загрузки: видна, только если страница грузится дольше 300 мс */
+.mo-progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 100;
+  background: var(--accent, #B4532A);
+  transform: scaleX(0); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+}
+html.mo-loading .mo-progress { opacity: 1; transform: scaleX(.7); transition: transform 2s cubic-bezier(.1,.6,.2,1), opacity .2s; }
+html.mo-loaded .mo-progress { opacity: 0; transform: scaleX(1); transition: transform .2s, opacity .3s .2s; }
+
+/* Кнопки и ссылки: подчёркивание растёт слева направо */
+.mo-line { position: relative; }
+.mo-line::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mo-line::after { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) { .mo-line:hover::after, .mo-line:focus-visible::after, a:hover > .mo-line::after, a:focus-visible > .mo-line::after { transform: scaleX(1); } }
+  .mo-press { transition: transform .12s ease; }
+  @media (hover: none) { .mo-press:active { transform: scale(.97); } }
+
+  /* Затухание при переходе там, где нет View Transitions */
+  html.js.mo-no-vt body { animation: mo-fade-in .25s ease both; }
+  html.js.mo-leaving body { opacity: 0; transition: opacity .25s ease; }
+
+  /* Заголовок по строкам: строка выезжает из-под тонкой линии */
+  html.js .mo-lines .mo-row { display: block; overflow: hidden; padding-bottom: .08em; position: relative; }
+  html.js .mo-lines .mo-row > span { display: inline-block; transform: translateY(108%); animation: mo-rise .6s cubic-bezier(.23,1,.32,1) forwards; }
+  html.js .mo-lines .mo-row::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: currentColor; opacity: .35; transform: scaleX(0); transform-origin: 0 50%;
+    animation: mo-rule .6s cubic-bezier(.23,1,.32,1) forwards, mo-fade-out .4s ease forwards;
+  }
+  html.js .mo-lines .mo-row:nth-child(1)::after { animation-delay: 0s, .6s; }
+  html.js .mo-lines .mo-row:nth-child(2) > span { animation-delay: .12s; }
+  html.js .mo-lines .mo-row:nth-child(2)::after { animation-delay: .12s, .72s; }
+  html.js .mo-lines .mo-row:nth-child(3) > span { animation-delay: .24s; }
+  html.js .mo-lines .mo-row:nth-child(3)::after { animation-delay: .24s, .84s; }
+
+  /* Появление блоков: проявление и сдвиг на 16 px, один раз */
+  html.js .mo-reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.23,1,.32,1); }
+  html.js .mo-reveal.mo-in { opacity: 1; transform: none; }
+
+  /* Где есть view(): блок двигается вместе с прокруткой */
+  @supports (animation-timeline: view()) {
+    html.js.mo-scroll-tl .mo-reveal { transition: none; opacity: 1; transform: none; animation: mo-scroll-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+
+@keyframes mo-rise { to { transform: translateY(0); } }
+@keyframes mo-rule { to { transform: scaleX(1); } }
+@keyframes mo-scroll-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Меню на телефоне: панель справа, фон затемняется */
+.mo-menu { position: fixed; inset: 0; z-index: 60; visibility: hidden; }
+.mo-menu-shade { position: absolute; inset: 0; background: rgba(20,16,14,.55); opacity: 0; }
+.mo-menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 360px); transform: translateX(100%); overflow-y: auto; }
+.mo-menu.is-open { visibility: visible; }
+.mo-menu.is-open .mo-menu-shade { opacity: 1; }
+.mo-menu.is-open .mo-menu-panel { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mo-menu { transition: visibility 0s .35s; }
+  .mo-menu.is-open { transition: visibility 0s; }
+  .mo-menu-shade { transition: opacity .35s ease; }
+  .mo-menu-panel { transition: transform .35s cubic-bezier(.23,1,.32,1); }
+}
+
+/* Фирменная деталь A. Колпак: крышка приподнимается вместе с прокруткой.
+   --mo-p (0…1) задаёт motion.js; без скрипта и при «уменьшить движение» колпак закрыт. */
+.mo-cloche-lid {
+  transform-box: fill-box; transform-origin: 6% 100%;
+  transform: translateY(calc(var(--mo-p, 0) * -30%)) rotate(calc(var(--mo-p, 0) * -20deg));
+}
+.mo-cloche-steam { transform-box: fill-box; transform-origin: 50% 100%; opacity: var(--mo-p, 0); transform: translateY(calc((1 - var(--mo-p, 0)) * 18%)); }
+
+/* Фирменная деталь B. Меню-книга: листы переворачиваются при прокрутке к блоку.
+   --mo-t (0…1) на каждом листе задаёт motion.js; без скрипта книга открыта на первом развороте. */
+.mo-book { position: relative; perspective: 2000px; }
+.mo-book-leaf { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(calc(var(--mo-t, 0) * -180deg)); }
+.mo-book-leaf > .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mo-book-leaf > .back { transform: rotateY(180deg); }
+
+/* Фирменная деталь C. Линия сервировки: вилка, линия, нож. Линия «рисуется» слева направо один раз. */
+.mo-cutlery { display: flex; align-items: center; gap: 10px; }
+.mo-cutlery .mo-c-rule { flex: 1; height: 1px; background: currentColor; transform-origin: 0 50%; }
+.mo-cutlery svg { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .mo-cutlery .mo-c-fork { opacity: 0; transform: translateX(-8px); }
+  html.js .mo-cutlery .mo-c-rule { transform: scaleX(0); }
+  html.js .mo-cutlery .mo-c-knife { opacity: 0; transform: translateX(-24px); }
+  html.js .mo-cutlery.mo-drawn .mo-c-fork { opacity: 1; transform: none; transition: opacity .3s ease, transform .4s cubic-bezier(.23,1,.32,1); }
+  html.js .mo-cutlery.mo-drawn .mo-c-rule { transform: none; transition: transform .9s cubic-bezier(.65,0,.35,1) .15s; }
+  html.js .mo-cutlery.mo-drawn .mo-c-knife { opacity: 1; transform: none; transition: opacity .3s ease .85s, transform .45s cubic-bezier(.23,1,.32,1) .85s; }
+}

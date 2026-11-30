@@ -19,7 +19,7 @@ LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="1
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
 BURGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
-PAGES = [('index.html', 'Главная'), ('uslugi.html', 'Услуги'), ('zapis.html', 'Запись')]
+PAGES = [('index.html', 'Главная'), ('katalog.html', 'Каталог'), ('zakaz.html', 'Заказ')]
 
 def call_btn(cls='btn ghost'):
     if is_ph(D['phone']):
@@ -98,19 +98,30 @@ def gears():
 <svg viewBox="0 0 210 185"><g transform="translate(72 72)"><path class="gear g1" fill-rule="evenodd" style="transform:rotate(1.25deg)" d="{G["g1"]}"/></g><g transform="translate(157.2 131.7)"><path class="gear g2" fill-rule="evenodd" style="transform:rotate(-1deg)" d="{G["g2"]}"/></g></svg>
 </div>'''
 
-def svc_items():
-    out = []
-    for i, g in enumerate(D['service_groups'], 1):
-        first = g['items'][0] if g['items'] else {'name': '[вставить услуги]', 'price': '[вставить цену]'}
-        out.append(f'<li><span class="svc-num">{i:02d}</span><h3>{html.escape(g["title"])}</h3><p>{t(first["name"])} · от {t(first["price"])}</p></li>')
-    return ''.join(out)
+LOOKS = {'light': ('#F7F5F0', '#1B1D21'), 'dark': ('#1B1D21', '#F3F1EC'), 'brass': ('#B99A5B', '#1B1D21')}
+
+def mini_watch(look, k):
+    dial, ink = LOOKS.get(look, LOOKS['light'])
+    m, h = (10 + k * 17) % 60 * 6, (2 + k * 5) % 12 * 30 + 15
+    ticks = ''.join(f'<line x1="60" y1="27" x2="60" y2="{33 if i % 3 == 0 else 30}" stroke="{ink}" stroke-width="{2 if i % 3 == 0 else 1}" transform="rotate({i*30} 60 70)"/>' for i in range(12))
+    return f'''<svg class="card-art" viewBox="0 0 120 140" aria-hidden="true"><rect x="40" y="0" width="40" height="140" rx="6" fill="var(--strap)"/>
+<circle cx="60" cy="70" r="46" fill="url(#case)"/><rect x="104" y="64" width="7" height="12" rx="2" fill="#9a7c45"/><circle cx="60" cy="70" r="39" fill="{dial}"/>{ticks}
+<line x1="60" y1="70" x2="60" y2="48" stroke="{ink}" stroke-width="3" stroke-linecap="round" transform="rotate({h} 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="38" stroke="{ink}" stroke-width="2" stroke-linecap="round" transform="rotate({m} 60 70)"/><circle cx="60" cy="70" r="2.5" fill="#B99A5B"/></svg>'''
+
+SVG_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7d3a4"/><stop offset="1" stop-color="#8f7340"/></linearGradient></defs></svg>'
+
+def cards(items):
+    return '<ul class="cards">' + ''.join(
+        f'<li class="card reveal">{mini_watch(it["look"], k)}<h3>{t(it["model"])}</h3><p>{t(it["price"])}</p><a class="link" href="zakaz.html">Заказать</a></li>'
+        for k, it in enumerate(items)) + '</ul>'
 
 def contacts():
     rating = ''
     if D['rating']:
         rating = f'<div class="contact-row"><dt>Рейтинг</dt><dd>{t(D["rating"])} · {t(D["ratings_count"])} оценок</dd></div>'
     return f'''<section class="section contacts" aria-labelledby="h-addr"><div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">Адрес и часы работы</span><h2 id="h-addr">Приходите в мастерскую</h2></div>
+<div class="section-head reveal"><span class="eyebrow">Адрес и часы работы</span><h2 id="h-addr">Приходите в магазин</h2></div>
 <div class="reveal"><dl>
 <div class="contact-row"><dt>Адрес</dt><dd>{t(D["city"])}, {t(D["address"])}</dd></div>
 <div class="contact-row"><dt>Часы работы</dt><dd>{t(D["hours"])}</dd></div>
@@ -123,82 +134,75 @@ def reviews():
     items = ''.join(f'<blockquote class="reveal"><p>{html.escape(r["text"])}</p><footer>{html.escape(r["author"])}</footer></blockquote>' for r in D['reviews'])
     return f'<section class="section"><div class="wrap"><h2>Отзывы</h2>{items}</div></section>'
 
-index = head(f'{D["type"]} — макет', 'index.html', ('watch.js',)) + f'''<section class="hero"><div class="wrap">
+FACTS = f'''<div><dt>Гарантия</dt><dd>{t(D["warranty"])}</dd></div>
+<div><dt>Доставка</dt><dd>{t(D["delivery"])}</dd></div>
+<div><dt>Оплата</dt><dd>{t(D["payment"])}</dd></div>'''
+
+index = head(f'{D["type"]} — макет', 'index.html', ('watch.js',)) + SVG_DEFS + f'''<section class="hero"><div class="wrap">
 <div>
 <span class="eyebrow">{html.escape(D["type"])}</span>
 <h1 class="hero-title"><span class="line"><span class="line-inner" style="--i:0">Часы</span></span></h1>
 <div class="hero-rule"></div>
-<p class="lead">Замена элементов, продажа ремешков. {t(D["city"])}, {t(D["address"])}.</p>
-<div class="btns"><a class="btn" href="zapis.html"><span class="u">Записаться</span></a>{call_btn()}</div>
+<p class="lead">{t(D["about"])}. {t(D["city"])}, {t(D["address"])}.</p>
+<div class="btns"><a class="btn" href="katalog.html"><span class="u">Смотреть каталог</span></a>{call_btn()}</div>
 </div>
 {watch()}
 </div></section>
-<section class="section" aria-labelledby="h-about"><div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">О мастерской</span><h2 id="h-about" class="about-text">{t(D["about"])}</h2></div>
-<dl class="facts reveal">
-<div><dt>Гарантия</dt><dd>{t(D["warranty"])}</dd></div>
-<div><dt>Сроки ремонта</dt><dd>{t(D["repair_time"])}</dd></div>
-<div><dt>Часы работы</dt><dd>{t(D["hours"])}</dd></div>
-</dl>
-</div></section>
-<section class="section services" aria-labelledby="h-svc"><div class="wrap">
-<div>
-<div class="section-head reveal"><span class="eyebrow">Услуги</span><h2 id="h-svc">Что делаем</h2></div>
+<section class="section catalog" aria-labelledby="h-cat"><div class="wrap">
+<div class="cat-aside">
+<div class="section-head reveal"><span class="eyebrow">Каталог</span><h2 id="h-cat">В магазине</h2></div>
 {gears()}
 </div>
-<div class="reveal"><ul class="svc-list">{svc_items()}</ul><a class="link" href="uslugi.html">Все услуги и цены</a></div>
+<div>{cards(D["catalog"][:4])}<a class="link" href="katalog.html">Весь каталог</a></div>
+</div></section>
+<section class="section" aria-labelledby="h-about"><div class="wrap">
+<div class="section-head reveal"><span class="eyebrow">О магазине</span><h2 id="h-about" class="about-text">{t(D["about"])}</h2></div>
+<dl class="facts reveal">{FACTS}</dl>
 </div></section>
 {reviews()}
-<section class="cta-band" aria-labelledby="h-zap"><div class="wrap">
-<div class="reveal"><span class="eyebrow">Запись</span><h2 id="h-zap" style="margin-top:10px">Запишитесь на удобный день</h2><p class="muted" style="margin-top:12px">Выберите, что нужно, и оставьте телефон.</p></div>
-<div class="btns reveal"><a class="btn" href="zapis.html"><span class="u">Записаться в мастерскую</span></a></div>
+<section class="cta-band" aria-labelledby="h-zak"><div class="wrap">
+<div class="reveal"><span class="eyebrow">Заказ</span><h2 id="h-zak" style="margin-top:10px">Выбрали модель?</h2><p class="muted" style="margin-top:12px">Оставьте телефон, и магазин свяжется с вами.</p></div>
+<div class="btns reveal"><a class="btn" href="zakaz.html"><span class="u">Оформить заказ</span></a></div>
 </div></section>
 {contacts()}
 ''' + foot()
 
-groups = ''.join(
-    f'<section class="group reveal" aria-labelledby="g{i}"><h2 id="g{i}">{html.escape(g["title"])}</h2><table class="price-table"><tbody>' +
-    ''.join(f'<tr><td>{t(it["name"])}</td><td>от {t(it["price"])}</td></tr>' for it in g['items']) +
-    '</tbody></table></section>' for i, g in enumerate(D['service_groups']))
-uslugi = head(f'Услуги — {D["type"]} — макет', 'uslugi.html') + f'''<div class="wrap">
-<div class="page-head"><span class="eyebrow">Услуги и цены</span><h1>Услуги</h1></div>
-{groups}
-<dl class="facts reveal" style="margin-bottom:72px">
-<div><dt>Гарантия</dt><dd>{t(D["warranty"])}</dd></div>
-<div><dt>Сроки ремонта</dt><dd>{t(D["repair_time"])}</dd></div>
-<div><dt>Запись</dt><dd><a class="link" href="zapis.html">Записаться</a></dd></div>
-</dl>
+katalog = head(f'Каталог — {D["type"]} — макет', 'katalog.html') + SVG_DEFS + f'''<div class="wrap">
+<div class="page-head"><span class="eyebrow">Каталог</span><h1>Каталог</h1></div>
+{cards(D["catalog"])}
+<dl class="facts reveal" style="margin-bottom:72px">{FACTS}</dl>
 </div>
 ''' + foot()
 
-needs = ['Ремонт', 'Обслуживание', 'Замена ремешка', 'Продажа', 'Другое']
+needs = ['Часы', 'Ремешок', 'Подарок', 'Другое']
 chips = ''.join(f'<label class="chip"><input type="radio" name="need" value="{n}"><span>{n}</span></label>' for n in needs)
-zapis = head(f'Запись — {D["type"]} — макет', 'zapis.html', ('form.js',)) + f'''<div class="wrap">
-<div class="page-head"><span class="eyebrow">Запись в мастерскую</span><h1>Запись</h1></div>
-<form class="form" id="zapis" novalidate>
-<fieldset><legend>Что нужно</legend><div class="chips">{chips}</div><p class="err" id="err-need" role="alert"></p></fieldset>
-<div class="field"><label class="label" for="brand">Марка часов <span class="opt">(необязательно)</span></label><input id="brand" name="brand" autocomplete="off"></div>
-<div class="field"><label class="label" for="day">Удобный день</label><input id="day" name="day" type="date" required><p class="err" id="err-day" role="alert"></p></div>
+zakaz = head(f'Заказ — {D["type"]} — макет', 'zakaz.html', ('form.js',)) + f'''<div class="wrap">
+<div class="page-head"><span class="eyebrow">Заказ в магазине</span><h1>Заказ</h1></div>
+<form class="form" id="zakaz" novalidate>
+<fieldset><legend>Что интересует</legend><div class="chips">{chips}</div><p class="err" id="err-need" role="alert"></p></fieldset>
+<div class="field"><label class="label" for="model">Модель или марка <span class="opt">(необязательно)</span></label><input id="model" name="model" autocomplete="off"></div>
 <div class="field"><label class="label" for="name">Имя</label><input id="name" name="name" autocomplete="given-name" required><p class="err" id="err-name" role="alert"></p></div>
 <div class="field"><label class="label" for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="err-phone" role="alert"></p></div>
-<p class="nojs-note">Чтобы отправить заявку, включите JavaScript или позвоните: {t(D["phone"])}.</p>
-<div class="btns"><button class="btn" type="submit" disabled><span class="u">Записаться</span></button></div>
+<p class="nojs-note">Чтобы оформить заказ, включите JavaScript или позвоните: {t(D["phone"])}.</p>
+<div class="btns"><button class="btn" type="submit" disabled><span class="u">Оформить заказ</span></button></div>
 </form>
 </div>
 ''' + foot()
 
-prinyato = head(f'Заявка принята — {D["type"]} — макет', '') + f'''<div class="wrap">
+prinyato = head(f'Заказ принят — {D["type"]} — макет', '') + f'''<div class="wrap">
 <div class="done">
-<span class="eyebrow">Запись в мастерскую</span>
-<h1 style="font-size:clamp(2.4rem,7vw,4.2rem)">Заявка принята (макет)</h1>
+<span class="eyebrow">Заказ в магазине</span>
+<h1 style="font-size:clamp(2.4rem,7vw,4.2rem)">Заказ принят (макет)</h1>
 <div class="summary" id="summary"></div>
-<div class="btns"><a class="btn" href="index.html"><span class="u">На главную</span></a><a class="btn ghost" href="uslugi.html"><span class="u">Услуги</span></a></div>
+<div class="btns"><a class="btn" href="index.html"><span class="u">На главную</span></a><a class="btn ghost" href="katalog.html"><span class="u">Каталог</span></a></div>
 </div>
 </div>
-<script>(function(){{try{{var d=JSON.parse(sessionStorage.getItem('zapis-last')||'null');if(!d)return;var box=document.getElementById('summary');[['Что нужно',d.need],['Марка',d.brand],['День',d.day&&d.day.split('-').reverse().join('.')],['Имя',d.name],['Телефон',d.phone]].forEach(function(r){{if(!r[1])return;var p=document.createElement('p');p.textContent=r[0]+': '+r[1];box.appendChild(p)}})}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var d=JSON.parse(sessionStorage.getItem('zakaz-last')||'null');if(!d)return;var box=document.getElementById('summary');[['Что интересует',d.need],['Модель или марка',d.model],['Имя',d.name],['Телефон',d.phone]].forEach(function(r){{if(!r[1])return;var p=document.createElement('p');p.textContent=r[0]+': '+r[1];box.appendChild(p)}})}}catch(e){{}}}})();</script>
 ''' + foot()
 
 OUT.mkdir(exist_ok=True)
-for name, body in [('index.html', index), ('uslugi.html', uslugi), ('zapis.html', zapis), ('prinyato.html', prinyato)]:
+for old in ('uslugi.html', 'zapis.html'):
+    (OUT / old).unlink(missing_ok=True)
+for name, body in [('index.html', index), ('katalog.html', katalog), ('zakaz.html', zakaz), ('prinyato.html', prinyato)]:
     (OUT / name).write_text(body, encoding='utf-8')
 print('ok')

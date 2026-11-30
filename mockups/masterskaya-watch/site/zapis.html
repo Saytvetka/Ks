@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Запись — Часовая мастерская — макет</title>
+<script>(function(){var r=document.documentElement;r.classList.add('js');if(!('CSSViewTransitionRule' in window))r.classList.add('no-vt');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')r.setAttribute('data-theme',t)}catch(e){}setTimeout(function(){if(!window.motionReady)r.classList.remove('js')},3000)})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script><script src="form.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="plaque">Макет для <span class="ph">[вставить название]</span> — не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 8v8l5 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ph">[вставить название]</span></span></a>
+<nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="uslugi.html">Услуги</a><a href="zapis.html" aria-current="page">Запись</a></nav>
+<div class="tools">
+<button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Тёмная тема"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+<button class="icon-btn burger" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div>
+</div></header>
+<div class="menu-shade"></div>
+<aside class="menu-panel" id="menu" aria-hidden="true" aria-label="Меню">
+<button class="icon-btn close" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="uslugi.html">Услуги</a><a href="zapis.html" aria-current="page">Запись</a></nav>
+</aside>
+<main id="main">
+<div class="wrap">
+<div class="page-head"><span class="eyebrow">Запись в мастерскую</span><h1>Запись</h1></div>
+<form class="form" id="zapis" novalidate>
+<fieldset><legend>Что нужно</legend><div class="chips"><label class="chip"><input type="radio" name="need" value="Ремонт"><span>Ремонт</span></label><label class="chip"><input type="radio" name="need" value="Обслуживание"><span>Обслуживание</span></label><label class="chip"><input type="radio" name="need" value="Замена ремешка"><span>Замена ремешка</span></label><label class="chip"><input type="radio" name="need" value="Продажа"><span>Продажа</span></label><label class="chip"><input type="radio" name="need" value="Другое"><span>Другое</span></label></div><p class="err" id="err-need" role="alert"></p></fieldset>
+<div class="field"><label class="label" for="brand">Марка часов <span class="opt">(необязательно)</span></label><input id="brand" name="brand" autocomplete="off"></div>
+<div class="field"><label class="label" for="day">Удобный день</label><input id="day" name="day" type="date" required><p class="err" id="err-day" role="alert"></p></div>
+<div class="field"><label class="label" for="name">Имя</label><input id="name" name="name" autocomplete="given-name" required><p class="err" id="err-name" role="alert"></p></div>
+<div class="field"><label class="label" for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="err-phone" role="alert"></p></div>
+<p class="nojs-note">Чтобы отправить заявку, включите JavaScript или позвоните: <span class="ph">[вставить телефон]</span>.</p>
+<div class="btns"><button class="btn" type="submit" disabled><span class="u">Записаться</span></button></div>
+</form>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span><span class="ph">[вставить название]</span> · <span class="ph">[вставить адрес]</span></span>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="uslugi.html">Услуги</a><a href="zapis.html">Запись</a></nav>
+</div></footer>
+</body>
+</html>

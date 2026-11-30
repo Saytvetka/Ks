@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Услуги · макет</title>
-<script>!function(d){var h=d.documentElement;h.classList.add('js');try{var t=localStorage.getItem('theme');if(t)h.setAttribute('data-theme',t)}catch(e){}if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'))h.classList.add('sdt');if(!('CSSViewTransitionRule' in window))h.classList.add('no-vt');var p=setTimeout(function(){var b=d.createElement('div');b.className='progress on';b.id='progress';(d.body||h).appendChild(b)},300);addEventListener('load',function(){clearTimeout(p);var b=d.getElementById('progress');if(b){b.className='progress done';setTimeout(function(){b.remove()},600)}})}(document)</script>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>!function(d){var h=d.documentElement;h.classList.add('js');try{var t=localStorage.getItem('theme');if(t)h.setAttribute('data-theme',t)}catch(e){}if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'))h.classList.add('sdt');if(!('CSSViewTransitionRule' in window))h.classList.add('no-vt');var q=function(e){var v=e.viewTransition;if(v){var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone.catch(n)}};addEventListener('pageswap',q);addEventListener('pagereveal',q);var p=setTimeout(function(){var b=d.createElement('div');b.className='progress on';b.id='progress';(d.body||h).appendChild(b)},300);addEventListener('load',function(){clearTimeout(p);var b=d.getElementById('progress');if(b){b.className='progress done';setTimeout(function(){b.remove()},600)}})}(document)</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <script src="motion.js" defer></script>
@@ -22,8 +23,8 @@
    <a class="btn nav-cta" href="zamer.html">Записаться на замер</a>
   </nav>
  </div>
-</header>
 <div class="scrim" data-scrim></div>
+</header>
 <main>
 
 <section class="page-head wrap"><h1 class="h1"><span class="hl"><span>Услуги</span></span></h1><span class="hl-rule" aria-hidden="true"></span></section>

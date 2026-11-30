@@ -1,7 +1,7 @@
 /* motion.css: общее движение и механика меню. Одинаковый файл во всех макетах. */
 
 /* Переходы между страницами */
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: .25s; }
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бронь — прокат автомобилей</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('theme')==='dark')d.dataset.theme='dark'}catch(e){}setTimeout(function(){if(document.readyState!=='complete')d.classList.add('mo-loading')},300);function q(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone.catch(function(){})}}addEventListener('pagereveal',q);addEventListener('pageswap',q)})(document.documentElement)</script>
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script><script src="form.js" defer></script>
+</head>
+<body>
+<div class="mo-progress" aria-hidden="true"></div>
+<div class="plate">Макет для <span class="ph">[вставить название]</span> — не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="10" cy="16" rx="5" ry="4"/><path d="M17 12l12-3M17 16h12M17 20l12 3"/></svg><span><span class="ph">[вставить название]</span></span></a>
+<nav class="nav" aria-label="Разделы"><a class="mo-line" href="index.html">Главная</a><a class="mo-line" href="avtopark.html">Автопарк</a><a class="mo-line" href="bron.html" aria-current="page">Бронь</a><a class="mo-line" href="usloviya.html">Условия</a><a class="mo-line" href="kontakty.html">Контакты</a></nav>
+<button class="icon-btn mo-press" type="button" data-theme-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="sr">Тёмная тема</span></button>
+<button class="icon-btn mo-press" type="button" data-menu-open aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
+</div></header>
+<div class="mo-menu" id="menu" aria-hidden="true" inert>
+<div class="mo-menu-shade"></div>
+<div class="mo-menu-panel" role="dialog" aria-modal="true" aria-label="Меню сайта">
+<button class="icon-btn" type="button" data-menu-close><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Закрыть меню</span></button>
+<a href="index.html">Главная</a><a href="avtopark.html">Автопарк</a><a href="bron.html" aria-current="page">Бронь</a><a href="usloviya.html">Условия</a><a href="kontakty.html">Контакты</a>
+<a class="btn mo-press btn-accent" href="tel:"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="mo-line">Позвонить</span></a>
+</div>
+</div>
+<main>
+<section class="page-head"><div class="wrap"><h1 class="mo-lines"><span class="mo-row"><span>Забронировать</span></span><span class="mo-row"><span>автомобиль</span></span></h1><p class="lead mo-reveal">Выберите класс и даты, оставьте телефон.</p></div></section>
+<section class="form-sec"><div class="wrap"><div class="bron-grid"><div><noscript><p class="nojs">Чтобы забронировать автомобиль, позвоните: <span class="ph">[вставить телефон]</span></p></noscript>
+<form class="form mo-reveal" id="bron" novalidate>
+<div class="field" id="f-klass"><label for="klass">Класс автомобиля</label><select id="klass" name="klass" required><option value="" selected disabled>Выберите класс</option><option value="ekonom">Эконом</option><option value="komfort">Комфорт</option><option value="miniven">Минивэн</option><option value="drugoe">Другое</option></select><p class="err" hidden></p></div>
+<div class="row2">
+<div class="field" id="f-from"><label for="from">С</label><input id="from" name="from" type="date" required><p class="err" hidden></p></div>
+<div class="field" id="f-to"><label for="to">По</label><input id="to" name="to" type="date" required><p class="err" hidden></p></div>
+</div>
+<div class="field" id="f-name"><label for="name">Имя</label><input id="name" name="name" type="text" autocomplete="given-name" required><p class="err" hidden></p></div>
+<div class="field" id="f-phone"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required><p class="err" hidden></p></div>
+<button class="btn btn-accent mo-press" type="submit" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="mo-line">Отправить заявку</span></button>
+</form></div><aside class="bron-side mo-reveal"><p class="side-k">Или по телефону</p><p class="side-v"><span class="ph">[вставить телефон]</span></p><a class="btn mo-press" href="tel:"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="mo-line">Позвонить</span></a><p class="side-k">Часы работы</p><p class="side-v"><span class="ph">[вставить часы работы]</span></p><p class="side-k">Условия аренды</p><a class="btn mo-press" href="usloviya.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="mo-line">Возраст, стаж, залог</span></a></aside></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="Все страницы"><a class="mo-line" href="index.html">Главная</a><a class="mo-line" href="avtopark.html">Автопарк</a><a class="mo-line" href="bron.html" aria-current="page">Бронь</a><a class="mo-line" href="usloviya.html">Условия</a><a class="mo-line" href="kontakty.html">Контакты</a></nav>
+<p><span class="ph">[вставить название]</span> · <span class="ph">[вставить адрес]</span> · <span class="ph">[вставить часы работы]</span></p>
+</div></footer>
+</body>
+</html>

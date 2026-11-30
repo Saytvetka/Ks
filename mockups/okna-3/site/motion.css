@@ -1,0 +1,123 @@
+/* motion.css: общее движение и механика меню. Одинаковый файл во всех макетах. */
+
+/* Переходы между страницами */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .25s; }
+
+/* Линия загрузки: появляется, только если страница грузится дольше 300 мс */
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100;
+  background: var(--accent); transform-origin: left center; transform: scaleX(0);
+  pointer-events: none;
+}
+.progress.on { animation: progress-run 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+.progress.done { transform: scaleX(1); opacity: 0; transition: transform .2s ease-out, opacity .3s ease-out .15s; }
+@keyframes progress-run { to { transform: scaleX(.85); } }
+
+/* Кнопки: подчёркивание и нажатие */
+.btn { position: relative; }
+.btn::after {
+  content: ""; position: absolute; left: 18px; right: 18px; bottom: 10px; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Меню на телефоне: механика (вид панели задаёт style.css) */
+.scrim { display: none; }
+body.locked { overflow: hidden; }
+@media (max-width: 1023.98px) {
+  .js .nav {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+    width: min(86vw, 360px); overflow-y: auto;
+    transform: translateX(100%); visibility: hidden;
+  }
+  .js .nav.open { transform: none; visibility: visible; }
+  .js .scrim {
+    display: block; position: fixed; inset: 0; z-index: 55;
+    background: rgba(12, 14, 16, .48); opacity: 0; pointer-events: none;
+  }
+  .js .scrim.open { opacity: 1; pointer-events: auto; }
+}
+
+/* Фирменная деталь A: створка */
+.win { position: relative; aspect-ratio: 240 / 300; }
+.win-frame { display: block; width: 100%; height: 100%; }
+.win-sash {
+  position: absolute; left: 8.333%; top: 6.667%; width: 83.334%; height: 86.666%;
+  transform-origin: left center;
+  transform: perspective(1100px) rotateY(calc(var(--open, 0) * -68deg));
+}
+.win-sash svg { display: block; width: 100%; height: 100%; }
+
+/* Фирменная деталь B: ручка */
+.handle svg { display: block; width: 100%; height: auto; }
+.handle .lever { transform-box: view-box; transform-origin: 100px 40px; }
+.handle.turned .lever { transform: rotate(90deg); }
+
+/* Фирменная деталь C: уровень */
+.level svg { display: block; width: 100%; height: auto; overflow: visible; }
+.level .bubble, .level .tool { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Заголовок: строки выезжают из-под тонкой линии */
+  .js .hl > span { animation: line-up .6s cubic-bezier(.23,1,.32,1) both; }
+  .js .hl:nth-child(2) > span { animation-delay: .07s; }
+  .js .hl:nth-child(3) > span { animation-delay: .14s; }
+  .js .hl:nth-child(4) > span { animation-delay: .21s; }
+  .js .hl-rule { animation: rule-draw .6s cubic-bezier(.23,1,.32,1) both; }
+
+  /* Появление блоков: IntersectionObserver, один раз */
+  .js:not(.sdt) [data-reveal] {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1);
+  }
+  .js:not(.sdt) [data-reveal].is-in { opacity: 1; transform: none; }
+
+  /* Там, где есть animation-timeline: view(), блок движется вместе с прокруткой */
+  .js.sdt [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  /* Запасной переход между страницами: затухание 250 мс */
+  .js.no-vt body { animation: page-in .25s ease-out both; }
+  .js.no-vt.leaving body { opacity: 0; transition: opacity .25s ease-in; }
+
+  /* Кнопки */
+  .btn { transition: transform .15s cubic-bezier(.23,1,.32,1); }
+  .btn::after { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+  .btn:active { transform: scale(.97); }
+
+  /* Меню */
+  .js .nav { transition: transform .35s cubic-bezier(.23,1,.32,1), visibility 0s linear .35s; }
+  .js .nav.open { transition: transform .35s cubic-bezier(.23,1,.32,1), visibility 0s; }
+  .js .scrim { transition: opacity .35s cubic-bezier(.23,1,.32,1); }
+
+  /* Ручка */
+  .handle .lever { transition: transform .6s cubic-bezier(.23,1,.32,1); }
+
+  /* Уровень: до появления блока пузырёк смещён, инструмент чуть наклонён */
+  .js .level .bubble { transform: translateX(46px); }
+  .js .level .tool { transform: rotate(-2.5deg); }
+  .js .level.is-level .bubble { transform: none; transition: transform 1.6s cubic-bezier(.3,1.32,.5,1) .15s; }
+  .js .level.is-level .tool { transform: none; transition: transform 1.1s cubic-bezier(.23,1,.32,1); }
+}
+
+@media (hover: hover) {
+  .btn:hover::after, .btn:focus-visible::after { transform: scaleX(1); }
+}
+
+@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Уменьшить движение: статичная вёрстка, створка чуть приоткрыта */
+@media (prefers-reduced-motion: reduce) {
+  .win-sash { --open: .35; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

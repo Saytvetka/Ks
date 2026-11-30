@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Услуги · макет</title>
+<script>!function(d){var h=d.documentElement;h.classList.add('js');try{var t=localStorage.getItem('theme');if(t)h.setAttribute('data-theme',t)}catch(e){}if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'))h.classList.add('sdt');if(!('CSSViewTransitionRule' in window))h.classList.add('no-vt');var p=setTimeout(function(){var b=d.createElement('div');b.className='progress on';b.id='progress';(d.body||h).appendChild(b)},300);addEventListener('load',function(){clearTimeout(p);var b=d.getElementById('progress');if(b){b.className='progress done';setTimeout(function(){b.remove()},600)}})}(document)</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+</head>
+<body>
+<div class="plate">Макет для <span class="ph">[вставить название]</span> — не для публикации</div>
+<header class="top">
+ <div class="wrap top-in">
+  <a class="brand" href="index.html"><span class="ph">[вставить название]</span></a>
+  <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="nav">Меню</button>
+  <nav class="nav" id="nav" aria-label="Разделы">
+   <button class="menu-close" type="button" data-menu-close aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+   <ul><li><a href="index.html">Главная</a></li><li><a href="uslugi.html" aria-current="page">Услуги</a></li><li><a href="zamer.html">Замер</a></li><li><a href="usloviya.html">Условия</a></li><li><a href="kontakty.html">Контакты</a></li></ul>
+   <a class="btn nav-cta" href="zamer.html">Записаться на замер</a>
+  </nav>
+ </div>
+</header>
+<div class="scrim" data-scrim></div>
+<main>
+
+<section class="page-head wrap"><h1 class="h1"><span class="hl"><span>Услуги</span></span></h1><span class="hl-rule" aria-hidden="true"></span></section>
+<section class="wrap sec" data-reveal>
+ <ul class="svc-list">
+  <li><span class="ph">[вставить услуги]</span></li>
+ </ul>
+</section>
+<section class="wrap sec" data-reveal>
+ <h2 class="h2">Цены</h2>
+ <p class="lead"><span class="ph">[вставить цену]</span></p>
+</section>
+<section class="wrap sec cta-line" data-reveal>
+ <p class="lead">Замер — первый шаг.</p>
+ <a class="btn" href="zamer.html">Записаться на замер</a>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap foot-in">
+  <div class="foot-col">
+   <p class="foot-name"><span class="ph">[вставить название]</span></p>
+   <p><span class="ph">[вставить адрес]</span></p>
+   <p><span class="ph">[вставить часы работы]</span></p>
+   <p><span class="ph">[вставить телефон]</span></p>
+  </div>
+  <ul class="foot-links"><li><a href="index.html">Главная</a></li><li><a href="uslugi.html" aria-current="page">Услуги</a></li><li><a href="zamer.html">Замер</a></li><li><a href="usloviya.html">Условия</a></li><li><a href="kontakty.html">Контакты</a></li></ul>
+  <button class="theme-btn" type="button" data-theme-toggle hidden>Тёмная тема</button>
+ </div>
+</footer>
+</body>
+</html>

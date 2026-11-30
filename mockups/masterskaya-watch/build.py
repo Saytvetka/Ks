@@ -126,7 +126,7 @@ def reviews():
 index = head(f'{D["type"]} — макет', 'index.html', ('watch.js',)) + f'''<section class="hero"><div class="wrap">
 <div>
 <span class="eyebrow">{html.escape(D["type"])}</span>
-<h1 class="hero-title"><span class="line"><span class="line-inner" style="--i:0">Ремонт</span></span><span class="line"><span class="line-inner" style="--i:1">и обслуживание</span></span><span class="line"><span class="line-inner" style="--i:2">часов</span></span></h1>
+<h1 class="hero-title"><span class="line"><span class="line-inner" style="--i:0">Часы</span></span></h1>
 <div class="hero-rule"></div>
 <p class="lead">Замена элементов, продажа ремешков. {t(D["city"])}, {t(D["address"])}.</p>
 <div class="btns"><a class="btn" href="zapis.html"><span class="u">Записаться</span></a>{call_btn()}</div>

@@ -1,10 +1,12 @@
-/* «Минимал»: белый фон, серые блоки, зелёный акцент, без засечек, скругления 12 px */
+/* «Минимал»: светлый фон, шалфейно-зелёный акцент, тёплый жёлтый, без засечек, скругления 12 px */
 :root{
-  --bg:#FFFFFF;--surface:#F3F3F1;--surface-2:#E9E9E6;--ink:#1A1A1A;--muted:#5A5A56;
-  --accent:#2F6B4F;--accent-text:#2F6B4F;--accent-ink:#FFFFFF;--accent-hover:#255640;
-  --line:#E2E2DE;--line-strong:#C4C4BE;--plate-bg:#1A1A1A;--plate-ink:#FFFFFF;
-  --foot-bg:#F3F3F1;--foot-ink:#1A1A1A;--foot-muted:#5A5A56;
+  --bg:#FBFAF6;--bg-2:#F2F1EB;--surface:#F2F1EB;--surface-2:#E6E5DD;--ink:#17201B;--muted:#58625C;
+  --accent:#2F6B4F;--accent-text:#2F6B4F;--accent-ink:#FFFFFF;--accent-hover:#24563F;--accent-2:#F0C46C;--accent-3:#A9CDB8;
+  --line:#E3E2DA;--line-strong:#C3C4BA;--plate-bg:#17201B;--plate-ink:#FBFAF6;
+  --foot-bg:#17201B;--foot-ink:#EEF1EC;--foot-muted:#A7B1AA;
+  --blob:#DCEBE2;--cup:#FFFFFF;--cup-dark:#E6E5DD;--coffee:#4A2C1C;--crema:#D9B07A;--saucer:#FFFFFF;--outline:#17201B;
+  --glow:rgba(169,205,184,.45);--shadow:0 18px 40px -24px rgba(23,32,27,.35);--grain:0;
   --head-font:var(--sans);--head-weight:700;--radius:12px;--radius-btn:12px;--card-border:0;
   --ph-bg:#FFE27A;--ph-ink:#3D2C00;--ph-line:#C79A00;--err:#B3261E;
 }
-h1,h2{letter-spacing:-.02em}
+h1,h2{letter-spacing:-.025em}

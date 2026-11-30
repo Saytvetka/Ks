@@ -93,6 +93,34 @@ ICONS = {
     "telegram": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 9-6"/></svg>',
     "whatsapp": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" class="fill"/></svg>',
 }
+SECTION_ICONS = [
+    (r"эспрессо|кофе|капуч|латте|раф|молоч|espresso|coffee", '<path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M4 21h14"/><path d="M9 3c-1 1 1 2 0 3.5M12.5 3c-1 1 1 2 0 3.5"/>'),
+    (r"фильтр|альтернат|воронк|пуровер|v60|кемекс|аэропресс|filter", '<path d="M4 6h16l-6 8h-4z"/><path d="M10 14v2M14 14v2"/><path d="M7 18h10l-1 3H8z"/><path d="M12 2.5v2"/>'),
+    (r"десерт|выпечк|торт|круасс|пирож|сладк|завтрак|dessert|bakery", '<path d="M3 16c0-5 4-9 9-9s9 4 9 9z"/><path d="M8 16l1-6M12 16V8M16 16l-1-6"/><path d="M2 19h20"/>'),
+    (r"чай|матча|какао|tea", '<path d="M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 12h1a2 2 0 0 1 0 4h-1"/><path d="M11 10c0-3 2-4 4-5-1 2 0 3-2 5"/>'),
+]
+BEAN_ICON = '<ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M9.5 5.5c3 3-1 10 2.6 13"/>'
+
+
+def section_icon(title):
+    t = (title or "").lower()
+    for pat, svg in SECTION_ICONS:
+        if re.search(pat, t):
+            return f'<svg class="sec-icon" viewBox="0 0 24 24" aria-hidden="true">{svg}</svg>'
+    return f'<svg class="sec-icon" viewBox="0 0 24 24" aria-hidden="true">{BEAN_ICON}</svg>'
+
+
+def ticker(data):
+    words = [s for s, _ in menu_sections(data) if not is_empty(s)]
+    if not words:
+        words = [data.get("type") or "Кофейня"]
+        if not is_empty(data.get("name")):
+            words.append(data.get("name"))
+    run = "".join(f'<span>{text(w, "")}</span><i aria-hidden="true">✦</i>' for w in words * max(1, 6 // len(words)))
+    return (f'<div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-run">{run}</div>'
+            f'<div class="ticker-run">{run}</div></div></div>')
+
+
 LABELS = {"instagram": "Instagram", "telegram": "Telegram", "whatsapp": "WhatsApp"}
 
 
@@ -174,7 +202,7 @@ def menu_short(data):
         more = len(items) - 4
         more_html = f'<p class="more">и ещё {more} в полном меню</p>' if more > 0 else ""
         cards.append(
-            f'<article class="menu-card reveal"><h3>{text(title, "[вставить раздел меню]")}</h3>'
+            f'<article class="menu-card reveal">{section_icon(title)}<h3>{text(title, "[вставить раздел меню]")}</h3>'
             f'<ul class="rows">{menu_rows(items, 4)}</ul>{more_html}</article>'
         )
     return "".join(cards)
@@ -188,7 +216,7 @@ def menu_full(data):
             f'<a href="#r{i}">{text(t, "[вставить раздел меню]")}</a>' for i, (t, _) in enumerate(secs, 1)
         ) + "</nav>"
     body = "".join(
-        f'<section class="menu-sec reveal" id="r{i}" aria-labelledby="r{i}h"><h2 id="r{i}h">{text(t, "[вставить раздел меню]")}</h2>'
+        f'<section class="menu-sec reveal" id="r{i}" aria-labelledby="r{i}h"><h2 id="r{i}h">{section_icon(t)}<span>{text(t, "[вставить раздел меню]")}</span></h2>'
         f'<ul class="rows">{menu_rows(items)}</ul></section>'
         for i, (t, items) in enumerate(secs, 1)
     )
@@ -215,9 +243,9 @@ def lead_html(data):
 def reviews_html(data):
     reviews = data.get("reviews") or []
     if not reviews:
-        card = ('<figure class="review"><blockquote><p><span class="ph">[вставить отзыв]</span></p></blockquote>'
+        card = ('<figure class="review"><span class="qmark" aria-hidden="true">“</span><blockquote><p><span class="ph">[вставить отзыв]</span></p></blockquote>'
                 '<figcaption><span class="ph">[вставить имя и источник]</span></figcaption></figure>')
-        return card * 2
+        return card + card
     out = []
     for r in reviews:
         if isinstance(r, str):
@@ -226,7 +254,7 @@ def reviews_html(data):
             raise DataError("отзыв — строка или объект {text, author, source}")
         who = " · ".join(text(r.get(k), "") for k in ("author", "source") if not is_empty(r.get(k)))
         cap = f"<figcaption>{who}</figcaption>" if who else ""
-        out.append(f'<figure class="review reveal"><blockquote><p>{text(r.get("text"), "[вставить отзыв]")}</p></blockquote>{cap}</figure>')
+        out.append(f'<figure class="review reveal"><span class="qmark" aria-hidden="true">“</span><blockquote><p>{text(r.get("text"), "[вставить отзыв]")}</p></blockquote>{cap}</figure>')
     return "".join(out)
 
 
@@ -287,6 +315,9 @@ def build(data_path, out_dir):
         "menu_full": menu_full(data),
         "reviews": reviews_html(data),
         "theme": data["theme"],
+        "ticker": ticker(data),
+        "ill_cup": (common / "ill-chashka.svg").read_text(encoding="utf-8"),
+        "ill_shop": (common / "ill-vitrina.svg").read_text(encoding="utf-8"),
         "year": str(datetime.date.today().year),
         "css": css + "\n" + theme_css,
         "js": js,

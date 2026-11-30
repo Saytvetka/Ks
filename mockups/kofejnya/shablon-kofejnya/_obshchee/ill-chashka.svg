@@ -1,0 +1,24 @@
+<svg class="ill ill-cup" viewBox="0 0 440 440" role="img" aria-label="Чашка кофе">
+  <circle class="i-blob" cx="220" cy="228" r="178"/>
+  <circle class="i-ring" cx="220" cy="228" r="206"/>
+  <g class="i-beans">
+    <g class="bean b1" transform="translate(62 120) rotate(-25)"><ellipse rx="15" ry="21"/><path d="M-3-18c9 10-6 24 3 36"/></g>
+    <g class="bean b2" transform="translate(372 150) rotate(30)"><ellipse rx="12" ry="17"/><path d="M-2-14c7 8-5 19 2 28"/></g>
+    <g class="bean b3" transform="translate(378 330) rotate(-60)"><ellipse rx="14" ry="19"/><path d="M-3-16c8 9-6 22 3 32"/></g>
+    <g class="bean b4" transform="translate(70 318) rotate(50)"><ellipse rx="11" ry="15"/><path d="M-2-12c6 7-4 16 2 24"/></g>
+  </g>
+  <g class="i-steam">
+    <path class="s1" d="M180 150c-14-18 14-30 0-50s12-30 0-46"/>
+    <path class="s2" d="M220 146c-14-18 14-30 0-50s12-30 0-50"/>
+    <path class="s3" d="M260 150c-14-18 14-30 0-50s12-30 0-46"/>
+  </g>
+  <ellipse class="i-shadow" cx="220" cy="356" rx="150" ry="18"/>
+  <ellipse class="i-saucer" cx="220" cy="340" rx="150" ry="28"/>
+  <ellipse class="i-saucer-in" cx="220" cy="336" rx="96" ry="14"/>
+  <path class="i-handle" d="M318 212c52-4 58 74 2 80"/>
+  <path class="i-cup" d="M112 190h216v40c0 62-48 106-108 106S112 292 112 230z"/>
+  <path class="i-shine" d="M138 214c0 40 14 72 44 92"/>
+  <ellipse class="i-rim" cx="220" cy="190" rx="108" ry="22"/>
+  <ellipse class="i-coffee" cx="220" cy="192" rx="94" ry="16"/>
+  <path class="i-art" d="M220 204c-22-8-34-14-30-22 3-6 14-6 20 0 2 2 6 6 10 10 4-4 8-8 10-10 6-6 17-6 20 0 4 8-8 14-30 22z"/>
+</svg>

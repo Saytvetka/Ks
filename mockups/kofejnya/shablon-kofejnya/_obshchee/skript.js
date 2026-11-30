@@ -2,6 +2,9 @@
   var d=document;d.documentElement.classList.add('js');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=d.querySelectorAll('.reveal');
+  d.querySelectorAll('[data-stagger]').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--i',i);});});
+  var top=d.querySelector('.top');
+  if(top){var onScroll=function(){top.classList.toggle('scrolled',window.scrollY>8);};window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
   else{var io=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.1});els.forEach(function(e){io.observe(e);});}
 
@@ -85,7 +88,9 @@
   function show(i){
     cur=i;
     steps.forEach(function(s,k){s.hidden=k!==i;});
-    marks.forEach(function(m,k){if(k===i)m.setAttribute('aria-current','step');else m.removeAttribute('aria-current');});
+    marks.forEach(function(m,k){if(k===i)m.setAttribute('aria-current','step');else m.removeAttribute('aria-current');m.classList.toggle('done',k<i);});
+    var bar=d.querySelector('.progress span');if(bar)bar.style.width=((i+1)/steps.length*100)+'%';
+    steps[i].classList.remove('enter');void steps[i].offsetWidth;steps[i].classList.add('enter');
     d.getElementById('btn-prev').hidden=i===0;
     d.getElementById('btn-next').hidden=i===steps.length-1;
     d.getElementById('btn-send').hidden=i!==steps.length-1;

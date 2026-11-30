@@ -14,59 +14,68 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <p class="kicker">{{eyebrow}}</p>
-        <h1>{{name}}</h1>
-        <p class="lead">{{lead}}</p>
-        <div class="cta">
-          <a class="btn" href="menu/index.html">Смотреть меню</a>
+        <p class="kicker rise" style="--d:0">{{eyebrow}}</p>
+        <h1 class="rise" style="--d:1">{{name}}</h1>
+        <p class="lead rise" style="--d:2">{{lead}}</p>
+        <div class="cta rise" style="--d:3">
+          <a class="btn" href="menu/index.html">Смотреть меню <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn ghost" href="predzakaz/index.html">Сделать предзаказ</a>
         </div>
       </div>
-      <aside class="info-card" aria-label="Коротко: адрес и часы">
-        <dl>
-          <div><dt>Адрес</dt><dd>{{address}}</dd></div>
-          <div><dt>Часы</dt><dd>{{hours}}</dd></div>
-          <div><dt>Телефон</dt><dd>{{phone}}</dd></div>
-        </dl>
-      </aside>
+      <div class="hero-art">
+        {{ill_cup}}
+        <aside class="info-card rise" style="--d:4" aria-label="Коротко: адрес и часы">
+          <dl>
+            <div><dt>Адрес</dt><dd>{{address}}</dd></div>
+            <div><dt>Часы</dt><dd>{{hours}}</dd></div>
+            <div><dt>Телефон</dt><dd>{{phone}}</dd></div>
+          </dl>
+        </aside>
+      </div>
     </div>
   </section>
 
+  <div class="ticker-wrap">{{ticker}}</div>
+
   <section class="sec" id="o-kofejne" aria-labelledby="h-about">
     <div class="wrap about-in">
-      <h2 id="h-about">О кофейне</h2>
-      <div>{{about}}</div>
+      <div><p class="num" data-n="01">О нас</p><h2 id="h-about">О кофейне</h2></div>
+      <div class="facts" data-stagger>{{about}}</div>
     </div>
   </section>
 
   <section class="sec" id="menu" aria-labelledby="h-menu">
     <div class="wrap">
-      <div class="sec-head"><h2 id="h-menu">Меню</h2><a class="btn ghost" href="menu/index.html">Всё меню</a></div>
-      <div class="menu-grid">{{menu_short}}</div>
+      <div class="sec-head"><div><p class="num" data-n="02">Что пьём</p><h2 id="h-menu">Меню</h2></div><a class="btn ghost" href="menu/index.html">Всё меню <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="menu-grid" data-stagger>{{menu_short}}</div>
     </div>
   </section>
 
   <section class="sec" id="otzyvy" aria-labelledby="h-rev">
     <div class="wrap">
-      <div class="sec-head"><h2 id="h-rev">Отзывы</h2></div>
-      <div class="reviews">{{reviews}}</div>
+      <div class="sec-head"><div><p class="num" data-n="03">Гости</p><h2 id="h-rev">Отзывы</h2></div></div>
+      <div class="reviews" data-stagger>{{reviews}}</div>
     </div>
   </section>
 
   <section class="sec" id="adres" aria-labelledby="h-place">
-    <div class="wrap place">
-      <div>
-        <h2 id="h-place">Адрес и часы</h2>
-        <dl>
-          <div><dt>Город</dt><dd>{{city}}</dd></div>
-          <div><dt>Адрес</dt><dd>{{address}}</dd></div>
-          <div><dt>Часы</dt><dd>{{hours}}</dd></div>
-        </dl>
-      </div>
-      <div class="actions">
-        <a class="btn" href="{{gis_link}}" rel="noopener">Открыть в 2ГИС</a>
-        {{phone_button}}
-        {{social_buttons}}
+    <div class="wrap">
+      <div class="place reveal">
+        <div>
+          <p class="num" data-n="04">Заходите</p>
+          <h2 id="h-place">Адрес и часы</h2>
+          <dl>
+            <div><dt>Город</dt><dd>{{city}}</dd></div>
+            <div><dt>Адрес</dt><dd>{{address}}</dd></div>
+            <div><dt>Часы</dt><dd>{{hours}}</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="{{gis_link}}" rel="noopener">Открыть в 2ГИС <span class="arr" aria-hidden="true">→</span></a>
+            {{phone_button}}
+            {{social_buttons}}
+          </div>
+        </div>
+        <div class="place-art">{{ill_shop}}</div>
       </div>
     </div>
   </section>

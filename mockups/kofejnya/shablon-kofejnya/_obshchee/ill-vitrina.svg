@@ -1,0 +1,18 @@
+<svg class="ill ill-shop" viewBox="0 0 400 320" role="img" aria-label="Витрина кофейни">
+  <rect class="i-blob" x="20" y="40" width="360" height="270" rx="28"/>
+  <rect class="v-wall" x="70" y="96" width="260" height="190"/>
+  <path class="v-awning" d="M56 96h288l-12 44H68z"/>
+  <path class="v-stripes" d="M92 96l-6 44M128 96l-4 44M164 96l-2 44M200 96v44M236 96l2 44M272 96l4 44M308 96l6 44"/>
+  <path class="v-scallop" d="M68 140q12 16 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/>
+  <rect class="v-sign" x="130" y="58" width="140" height="30" rx="15"/>
+  <rect class="v-window" x="92" y="168" width="128" height="88" rx="6"/>
+  <path class="v-frame" d="M156 168v88M92 212h128"/>
+  <rect class="v-door" x="244" y="168" width="64" height="118" rx="4"/>
+  <circle class="v-knob" cx="296" cy="230" r="4"/>
+  <path class="v-ground" d="M40 286h320"/>
+  <g class="v-cup" transform="translate(126 222)"><path d="M0 0h26v8a13 13 0 0 1-26 0z"/><path d="M26 3c8 0 8 10 0 10"/></g>
+  <g class="i-steam small"><path class="s1" d="M134 214c-5-6 5-10 0-16"/><path class="s2" d="M144 214c-5-6 5-10 0-16"/></g>
+  <circle class="v-lamp" cx="200" cy="40" r="6"/>
+  <path class="v-plant" d="M330 286c-4-18 2-30 14-38M330 286c-2-14-10-22-22-24M330 286c4-12 14-16 24-14"/>
+  <rect class="v-pot" x="318" y="270" width="24" height="16" rx="3"/>
+</svg>

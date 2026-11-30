@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
-<title>Часовая мастерская — макет</title>
+<title>Магазин часов — макет</title>
 <script>(function(){var r=document.documentElement;r.classList.add('js');if(!('CSSViewTransitionRule' in window))r.classList.add('no-vt');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')r.setAttribute('data-theme',t)}catch(e){}setTimeout(function(){if(!window.motionReady)r.classList.remove('js')},3000)})();</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
@@ -16,7 +16,7 @@
 <div class="plaque">Макет для <span class="ph">[вставить название]</span> — не для публикации</div>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 8v8l5 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ph">[вставить название]</span></span></a>
-<nav class="nav" aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="uslugi.html">Услуги</a><a href="zapis.html">Запись</a></nav>
+<nav class="nav" aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="katalog.html">Каталог</a><a href="zakaz.html">Заказ</a></nav>
 <div class="tools">
 <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Тёмная тема"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 <button class="icon-btn burger" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -25,16 +25,16 @@
 <div class="menu-shade"></div>
 <aside class="menu-panel" id="menu" aria-hidden="true" aria-label="Меню">
 <button class="icon-btn close" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-<nav aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="uslugi.html">Услуги</a><a href="zapis.html">Запись</a></nav>
+<nav aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="katalog.html">Каталог</a><a href="zakaz.html">Заказ</a></nav>
 </aside>
 <main id="main">
-<section class="hero"><div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7d3a4"/><stop offset="1" stop-color="#8f7340"/></linearGradient></defs></svg><section class="hero"><div class="wrap">
 <div>
-<span class="eyebrow">Часовая мастерская</span>
+<span class="eyebrow">Магазин часов</span>
 <h1 class="hero-title"><span class="line"><span class="line-inner" style="--i:0">Часы</span></span></h1>
 <div class="hero-rule"></div>
-<p class="lead">Замена элементов, продажа ремешков. <span class="ph">[вставить город]</span>, <span class="ph">[вставить адрес]</span>.</p>
-<div class="btns"><a class="btn" href="zapis.html"><span class="u">Записаться</span></a><span class="btn ghost static">Позвонить · <span class="ph">[вставить телефон]</span></span></div>
+<p class="lead"><span class="ph">[вставить о магазине]</span>. <span class="ph">[вставить город]</span>, <span class="ph">[вставить адрес]</span>.</p>
+<div class="btns"><a class="btn" href="katalog.html"><span class="u">Смотреть каталог</span></a><span class="btn ghost static">Позвонить · <span class="ph">[вставить телефон]</span></span></div>
 </div>
 <div class="watch-wrap">
 <div class="watch-stage" data-watch tabindex="0" role="img" aria-label="Наручные часы. Потяните мышью или пальцем, чтобы повернуть.">
@@ -48,30 +48,40 @@
 <p class="watch-hint">Потяните часы, чтобы повернуть</p>
 </div>
 </div></section>
-<section class="section" aria-labelledby="h-about"><div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">О мастерской</span><h2 id="h-about" class="about-text"><span class="ph">[вставить о мастерской]</span></h2></div>
-<dl class="facts reveal">
-<div><dt>Гарантия</dt><dd><span class="ph">[вставить условия]</span></dd></div>
-<div><dt>Сроки ремонта</dt><dd><span class="ph">[вставить условия]</span></dd></div>
-<div><dt>Часы работы</dt><dd><span class="ph">[вставить часы работы]</span></dd></div>
-</dl>
-</div></section>
-<section class="section services" aria-labelledby="h-svc"><div class="wrap">
-<div>
-<div class="section-head reveal"><span class="eyebrow">Услуги</span><h2 id="h-svc">Что делаем</h2></div>
+<section class="section catalog" aria-labelledby="h-cat"><div class="wrap">
+<div class="cat-aside">
+<div class="section-head reveal"><span class="eyebrow">Каталог</span><h2 id="h-cat">В магазине</h2></div>
 <div class="gears" data-gears aria-hidden="true">
 <svg viewBox="0 0 210 185"><g transform="translate(72 72)"><path class="gear g1" fill-rule="evenodd" style="transform:rotate(1.25deg)" d="M53.0 -10.5L53.6 -6.3L71.9 -4.0L71.9 4.0L53.6 6.3L53.0 10.5L52.0 14.7L67.9 23.9L64.9 31.2L47.1 26.4L44.9 30.0L42.4 33.4L53.6 48.0L48.0 53.6L33.4 42.4L30.0 44.9L26.4 47.1L31.2 64.9L23.9 67.9L14.7 52.0L10.5 53.0L6.3 53.6L4.0 71.9L-4.0 71.9L-6.3 53.6L-10.5 53.0L-14.7 52.0L-23.9 67.9L-31.2 64.9L-26.4 47.1L-30.0 44.9L-33.4 42.4L-48.0 53.6L-53.6 48.0L-42.4 33.4L-44.9 30.0L-47.1 26.4L-64.9 31.2L-67.9 23.9L-52.0 14.7L-53.0 10.5L-53.6 6.3L-71.9 4.0L-71.9 -4.0L-53.6 -6.3L-53.0 -10.5L-52.0 -14.7L-67.9 -23.9L-64.9 -31.2L-47.1 -26.4L-44.9 -30.0L-42.4 -33.4L-53.6 -48.0L-48.0 -53.6L-33.4 -42.4L-30.0 -44.9L-26.4 -47.1L-31.2 -64.9L-23.9 -67.9L-14.7 -52.0L-10.5 -53.0L-6.3 -53.6L-4.0 -71.9L4.0 -71.9L6.3 -53.6L10.5 -53.0L14.7 -52.0L23.9 -67.9L31.2 -64.9L26.4 -47.1L30.0 -44.9L33.4 -42.4L48.0 -53.6L53.6 -48.0L42.4 -33.4L44.9 -30.0L47.1 -26.4L64.9 -31.2L67.9 -23.9L52.0 -14.7ZM9.0 0.0A9 9 0 1 0 -9.0 0.0A9 9 0 1 0 9.0 0.0ZM40.1 21.2A11 11 0 1 0 18.1 21.2A11 11 0 1 0 40.1 21.2ZM-0.1 34.2A11 11 0 1 0 -22.1 34.2A11 11 0 1 0 -0.1 34.2ZM-25.0 0.0A11 11 0 1 0 -47.0 0.0A11 11 0 1 0 -25.0 0.0ZM-0.1 -34.2A11 11 0 1 0 -22.1 -34.2A11 11 0 1 0 -0.1 -34.2ZM40.1 -21.2A11 11 0 1 0 18.1 -21.2A11 11 0 1 0 40.1 -21.2Z"/></g><g transform="translate(157.2 131.7)"><path class="gear g2" fill-rule="evenodd" style="transform:rotate(-1deg)" d="M28.5 -9.3L29.5 -5.6L47.8 -4.2L47.8 4.2L29.5 5.6L28.5 9.3L27.1 12.8L41.2 24.7L36.2 31.5L20.5 21.9L17.6 24.3L14.5 26.3L18.8 44.2L10.8 46.8L3.8 29.8L0.0 30.0L-3.8 29.8L-10.8 46.8L-18.8 44.2L-14.5 26.3L-17.6 24.3L-20.5 21.9L-36.2 31.5L-41.2 24.7L-27.1 12.8L-28.5 9.3L-29.5 5.6L-47.8 4.2L-47.8 -4.2L-29.5 -5.6L-28.5 -9.3L-27.1 -12.8L-41.2 -24.7L-36.2 -31.5L-20.5 -21.9L-17.6 -24.3L-14.5 -26.3L-18.8 -44.2L-10.8 -46.8L-3.8 -29.8L-0.0 -30.0L3.8 -29.8L10.8 -46.8L18.8 -44.2L14.5 -26.3L17.6 -24.3L20.5 -21.9L36.2 -31.5L41.2 -24.7L27.1 -12.8ZM7.0 0.0A7 7 0 1 0 -7.0 0.0A7 7 0 1 0 7.0 0.0ZM21.6 15.6A6 6 0 1 0 9.6 15.6A6 6 0 1 0 21.6 15.6ZM-9.6 15.6A6 6 0 1 0 -21.6 15.6A6 6 0 1 0 -9.6 15.6ZM-9.6 -15.6A6 6 0 1 0 -21.6 -15.6A6 6 0 1 0 -9.6 -15.6ZM21.6 -15.6A6 6 0 1 0 9.6 -15.6A6 6 0 1 0 21.6 -15.6Z"/></g></svg>
 </div>
 </div>
-<div class="reveal"><ul class="svc-list"><li><span class="svc-num">01</span><h3>Ремонт часов</h3><p><span class="ph">[вставить услуги]</span> · от <span class="ph">[вставить цену]</span></p></li><li><span class="svc-num">02</span><h3>Обслуживание</h3><p><span class="ph">[вставить услуги]</span> · от <span class="ph">[вставить цену]</span></p></li><li><span class="svc-num">03</span><h3>Замена элементов</h3><p><span class="ph">[вставить услуги]</span> · от <span class="ph">[вставить цену]</span></p></li><li><span class="svc-num">04</span><h3>Ремешки</h3><p><span class="ph">[вставить услуги]</span> · от <span class="ph">[вставить цену]</span></p></li></ul><a class="link" href="uslugi.html">Все услуги и цены</a></div>
+<div><ul class="cards"><li class="card reveal"><svg class="card-art" viewBox="0 0 120 140" aria-hidden="true"><rect x="40" y="0" width="40" height="140" rx="6" fill="var(--strap)"/>
+<circle cx="60" cy="70" r="46" fill="url(#case)"/><rect x="104" y="64" width="7" height="12" rx="2" fill="#9a7c45"/><circle cx="60" cy="70" r="39" fill="#F7F5F0"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(0 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(30 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(60 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(90 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(120 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(150 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(180 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(210 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(240 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(270 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(300 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(330 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="48" stroke="#1B1D21" stroke-width="3" stroke-linecap="round" transform="rotate(75 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="38" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" transform="rotate(60 60 70)"/><circle cx="60" cy="70" r="2.5" fill="#B99A5B"/></svg><h3><span class="ph">[вставить модель]</span></h3><p><span class="ph">[вставить цену]</span></p><a class="link" href="zakaz.html">Заказать</a></li><li class="card reveal"><svg class="card-art" viewBox="0 0 120 140" aria-hidden="true"><rect x="40" y="0" width="40" height="140" rx="6" fill="var(--strap)"/>
+<circle cx="60" cy="70" r="46" fill="url(#case)"/><rect x="104" y="64" width="7" height="12" rx="2" fill="#9a7c45"/><circle cx="60" cy="70" r="39" fill="#1B1D21"/><line x1="60" y1="27" x2="60" y2="33" stroke="#F3F1EC" stroke-width="2" transform="rotate(0 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(30 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(60 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#F3F1EC" stroke-width="2" transform="rotate(90 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(120 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(150 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#F3F1EC" stroke-width="2" transform="rotate(180 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(210 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(240 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#F3F1EC" stroke-width="2" transform="rotate(270 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(300 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#F3F1EC" stroke-width="1" transform="rotate(330 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="48" stroke="#F3F1EC" stroke-width="3" stroke-linecap="round" transform="rotate(225 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="38" stroke="#F3F1EC" stroke-width="2" stroke-linecap="round" transform="rotate(162 60 70)"/><circle cx="60" cy="70" r="2.5" fill="#B99A5B"/></svg><h3><span class="ph">[вставить модель]</span></h3><p><span class="ph">[вставить цену]</span></p><a class="link" href="zakaz.html">Заказать</a></li><li class="card reveal"><svg class="card-art" viewBox="0 0 120 140" aria-hidden="true"><rect x="40" y="0" width="40" height="140" rx="6" fill="var(--strap)"/>
+<circle cx="60" cy="70" r="46" fill="url(#case)"/><rect x="104" y="64" width="7" height="12" rx="2" fill="#9a7c45"/><circle cx="60" cy="70" r="39" fill="#B99A5B"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(0 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(30 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(60 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(90 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(120 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(150 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(180 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(210 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(240 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(270 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(300 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(330 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="48" stroke="#1B1D21" stroke-width="3" stroke-linecap="round" transform="rotate(15 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="38" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" transform="rotate(264 60 70)"/><circle cx="60" cy="70" r="2.5" fill="#B99A5B"/></svg><h3><span class="ph">[вставить модель]</span></h3><p><span class="ph">[вставить цену]</span></p><a class="link" href="zakaz.html">Заказать</a></li><li class="card reveal"><svg class="card-art" viewBox="0 0 120 140" aria-hidden="true"><rect x="40" y="0" width="40" height="140" rx="6" fill="var(--strap)"/>
+<circle cx="60" cy="70" r="46" fill="url(#case)"/><rect x="104" y="64" width="7" height="12" rx="2" fill="#9a7c45"/><circle cx="60" cy="70" r="39" fill="#F7F5F0"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(0 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(30 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(60 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(90 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(120 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(150 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(180 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(210 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(240 60 70)"/><line x1="60" y1="27" x2="60" y2="33" stroke="#1B1D21" stroke-width="2" transform="rotate(270 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(300 60 70)"/><line x1="60" y1="27" x2="60" y2="30" stroke="#1B1D21" stroke-width="1" transform="rotate(330 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="48" stroke="#1B1D21" stroke-width="3" stroke-linecap="round" transform="rotate(165 60 70)"/>
+<line x1="60" y1="70" x2="60" y2="38" stroke="#1B1D21" stroke-width="2" stroke-linecap="round" transform="rotate(6 60 70)"/><circle cx="60" cy="70" r="2.5" fill="#B99A5B"/></svg><h3><span class="ph">[вставить модель]</span></h3><p><span class="ph">[вставить цену]</span></p><a class="link" href="zakaz.html">Заказать</a></li></ul><a class="link" href="katalog.html">Весь каталог</a></div>
+</div></section>
+<section class="section" aria-labelledby="h-about"><div class="wrap">
+<div class="section-head reveal"><span class="eyebrow">О магазине</span><h2 id="h-about" class="about-text"><span class="ph">[вставить о магазине]</span></h2></div>
+<dl class="facts reveal"><div><dt>Гарантия</dt><dd><span class="ph">[вставить условия]</span></dd></div>
+<div><dt>Доставка</dt><dd><span class="ph">[вставить условия]</span></dd></div>
+<div><dt>Оплата</dt><dd><span class="ph">[вставить условия]</span></dd></div></dl>
 </div></section>
 
-<section class="cta-band" aria-labelledby="h-zap"><div class="wrap">
-<div class="reveal"><span class="eyebrow">Запись</span><h2 id="h-zap" style="margin-top:10px">Запишитесь на удобный день</h2><p class="muted" style="margin-top:12px">Выберите, что нужно, и оставьте телефон.</p></div>
-<div class="btns reveal"><a class="btn" href="zapis.html"><span class="u">Записаться в мастерскую</span></a></div>
+<section class="cta-band" aria-labelledby="h-zak"><div class="wrap">
+<div class="reveal"><span class="eyebrow">Заказ</span><h2 id="h-zak" style="margin-top:10px">Выбрали модель?</h2><p class="muted" style="margin-top:12px">Оставьте телефон, и магазин свяжется с вами.</p></div>
+<div class="btns reveal"><a class="btn" href="zakaz.html"><span class="u">Оформить заказ</span></a></div>
 </div></section>
 <section class="section contacts" aria-labelledby="h-addr"><div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">Адрес и часы работы</span><h2 id="h-addr">Приходите в мастерскую</h2></div>
+<div class="section-head reveal"><span class="eyebrow">Адрес и часы работы</span><h2 id="h-addr">Приходите в магазин</h2></div>
 <div class="reveal"><dl>
 <div class="contact-row"><dt>Адрес</dt><dd><span class="ph">[вставить город]</span>, <span class="ph">[вставить адрес]</span></dd></div>
 <div class="contact-row"><dt>Часы работы</dt><dd><span class="ph">[вставить часы работы]</span></dd></div>
@@ -81,7 +91,7 @@
 </main>
 <footer class="foot"><div class="wrap">
 <span><span class="ph">[вставить название]</span> · <span class="ph">[вставить адрес]</span></span>
-<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="uslugi.html">Услуги</a><a href="zapis.html">Запись</a></nav>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="katalog.html">Каталог</a><a href="zakaz.html">Заказ</a></nav>
 </div></footer>
 </body>
 </html>

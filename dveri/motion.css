@@ -1,0 +1,38 @@
+/* Анимации. Работают только при классе .js на <html> и без «уменьшить движение». */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+
+  /* 1. Вход: строки заголовка выходят из-под тонкой линии за 0,6 с */
+  .js .hero-title .line-inner{animation:d-rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*.08s)}
+  .js .hero-rule{animation:d-rule .6s var(--ease) both}
+  @keyframes d-rise{from{transform:translateY(105%)}to{transform:none}}
+  @keyframes d-rule{from{transform:scaleX(0)}to{transform:none}}
+
+  /* 3. Замок: до щелчка ключ стоит прямо, ригель убран */
+  .js .lock .key{transform:rotate(0)}
+  .js .lock .bolt{transform:none}
+  .js .lock.clicked .key{animation:d-key .32s var(--ease) both}
+  .js .lock.clicked .bolt{animation:d-bolt .22s cubic-bezier(.3,1.6,.5,1) .3s both}
+  .js .lock.clicked .click-ring{animation:d-ring .45s var(--ease) .42s both}
+  @keyframes d-key{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
+  @keyframes d-bolt{from{transform:none}to{transform:translateX(26px)}}
+  @keyframes d-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  .btn .u::after,.link::after{transition:transform .3s var(--ease)}
+  @media (hover:hover){.btn:hover .u::after,.link:hover::after{transform:scaleX(1)}}
+  .btn{transition:transform .14s var(--ease)}
+  @media (hover:none){.btn:active,.icon-btn:active{transform:scale(.97)}}
+
+  .js.no-vt body>*{animation:d-fade .25s var(--ease) both}
+  .js.no-vt.leaving body>*{opacity:0;transition:opacity .25s var(--ease)}
+  @keyframes d-fade{from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .door-scene{--a:28!important}
+  .door-hint{display:none}
+}

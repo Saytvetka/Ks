@@ -1,0 +1,162 @@
+/* Макет клуба-бара: вечерняя тёмная тема, три анимации (вход заголовка, бокал, афиша). */
+:root{
+  --bg:#15100D;--bg-2:#1E1713;--bg-3:#2A201A;--ink:#F3E9DC;--muted:#BDAE9C;--accent:#D9793E;--accent-2:#E8925C;--line:#3A2D24;
+  --ph-bg:#F6D77A;--ph-ink:#2A1C00;--err:#FF9A80;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --display:"Bodoni Moda","Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@view-transition{navigation:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
+a{color:var(--accent-2)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(2.9rem,11vw,6.2rem)}
+h2{font-size:clamp(2rem,6vw,3.4rem)}
+h3{font-size:1.35rem;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px}
+.narrow{max-width:760px}
+.muted{color:var(--muted)}
+.ph{background:var(--ph-bg);color:var(--ph-ink);border-radius:4px;padding:0 .25em;font-weight:600;font-family:var(--sans);letter-spacing:0;overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1 .ph,h2 .ph,h3 .ph{font-size:.62em;vertical-align:.12em}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+.plaque{background:var(--accent);color:#1A0E07;font-size:14px;text-align:center;padding:7px 16px;font-weight:600}
+.plaque .ph{background:#1A0E07;color:var(--ph-bg)}
+
+/* Шапка */
+header.top{position:sticky;top:0;z-index:30;background:rgba(21,16,13,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--ink);text-decoration:none;font-family:var(--display);font-size:1.25rem;font-weight:600;min-width:0}
+.brand svg{width:28px;height:28px;color:var(--accent);flex:none}
+.brand .ph{font-size:.75em}
+.nav{display:flex;gap:2px}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:500;position:relative}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav a[aria-current="page"]{color:var(--accent-2)}
+@media (max-width:520px){.top .wrap{padding-top:6px}.nav{width:100%;justify-content:space-between;border-top:1px solid var(--line)}.nav a{padding:0 10px}}
+
+/* Кнопки */
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:#1A0E07;font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center;transition:background .2s var(--ease),color .2s var(--ease),transform .14s var(--ease)}
+.btn:hover{background:var(--accent-2)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(243,233,220,.4)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-2)}
+.btn.static{cursor:default}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;min-height:48px;color:var(--accent-2)}
+:focus-visible{outline:3px solid var(--ph-bg);outline-offset:3px}
+
+/* Сцена главной: контент слева, бокал справа держится до блока «Меню» */
+.stage{max-width:1160px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px}
+.stage-glass{position:relative}
+.glass-sticky{position:sticky;top:18vh;display:flex;flex-direction:column;align-items:center;padding-top:40px}
+.glass-svg{display:block;width:100%;max-width:220px;height:auto;overflow:visible}
+.glass-cap{margin:10px 0 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.glass-mini{display:none}
+@media (max-width:899px){
+  .stage{grid-template-columns:1fr;gap:0}
+  .stage-glass{display:none}
+  .glass-mini{display:block;position:fixed;right:10px;bottom:14px;width:54px;padding:8px 6px 4px;border-radius:16px;background:rgba(30,23,19,.86);border:1px solid var(--line);z-index:25;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  .glass-mini.gone{opacity:0;transform:translateY(12px);pointer-events:none}
+}
+.g-tilt{transform-box:view-box}
+.bubbles{opacity:0;transition:opacity .4s var(--ease)}
+.glass-on .bubbles{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .bubbles circle{animation:rise 3.2s linear infinite}
+  .bubbles circle:nth-child(2){animation-delay:-1s;animation-duration:2.6s}
+  .bubbles circle:nth-child(3){animation-delay:-2s;animation-duration:3.8s}
+  .bubbles circle:nth-child(4){animation-delay:-.4s;animation-duration:2.9s}
+}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-150px)}}
+
+/* Первый экран */
+.hero{padding:56px 0 24px}
+.eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);margin-bottom:18px}
+.eyebrow .ph{letter-spacing:0;text-transform:none}
+.hero-sub{font-size:1.15rem;max-width:30em;color:var(--muted)}
+.rating{font-weight:600}
+.photo{margin-top:36px;aspect-ratio:16/9;border-radius:18px;border:1px dashed #6b5646;background:repeating-linear-gradient(135deg,var(--bg-2) 0 14px,var(--bg-3) 14px 28px);display:grid;place-items:center}
+.page-hero{padding:56px 0 8px}
+.done{padding:80px 0}
+.tag{display:inline-block;border:1px solid var(--accent);color:var(--accent-2);border-radius:999px;padding:2px 12px;font-size:14px}
+.lead{font-size:1.15rem}
+
+/* 1. Вход: строки поднимаются из-под тонкой линии, вся анимация 0,6 с */
+.enter .line{display:block;width:fit-content;max-width:100%;overflow:hidden;padding-bottom:.06em;position:relative}
+.enter .line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);opacity:.7}
+.enter .line-in{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .js .enter .line::after{transform:scaleX(0);transform-origin:left;animation:hair .3s var(--ease) forwards}
+  .js .enter .line-in{transform:translateY(105%);animation:lift .45s var(--ease) .05s forwards}
+  .js .enter .line:nth-child(2) .line-in{animation-delay:.1s}
+  .js .enter .line:nth-child(3) .line-in{animation-delay:.15s}
+  .js .enter .line:nth-child(2)::after{animation-delay:.05s}
+  .js .enter .line:nth-child(3)::after{animation-delay:.1s}
+}
+@keyframes lift{to{transform:none}}
+@keyframes hair{to{transform:scaleX(1)}}
+
+/* Блоки */
+.block{padding:56px 0;border-top:1px solid var(--line)}
+.stage-main>.block:first-of-type{margin-top:24px}
+.reveal{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+@media (prefers-reduced-motion:no-preference){.js .reveal:not(.in){opacity:0;transform:translateY(18px)}}
+
+/* 3. Афиша: карточки выезжают по очереди */
+.ev-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ev-card{background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:20px 22px}
+.ev-card h3{margin:.2em 0 .35em}
+.ev-card p{margin:0}
+.ev-date{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2)}
+.ev-date .ph{letter-spacing:0;text-transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .events:not(.in) .ev-card{opacity:0;transform:translateX(-48px)}
+  .ev-card{transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i) * 140ms)}
+}
+
+/* Меню */
+.menu-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:8px 0 20px}
+.menu-sec h3{color:var(--accent-2)}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dish{min-width:0}
+.dots{flex:1;border-bottom:1px dotted #6b5646;transform:translateY(-4px);min-width:16px}
+.price{white-space:nowrap}
+
+/* Бронь, адрес */
+.bron-cta{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0 0 12px}
+.facts div{border-top:1px solid var(--line);padding-top:10px}
+.facts dt{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-size:1.1rem}
+
+/* Форма */
+.form{display:grid;gap:8px}
+.grid2{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 8px;border:0;padding:0;min-width:0}
+.field label,legend{font-weight:600}
+legend{padding:0;margin-bottom:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg-2);border:1px solid #5a4838;border-radius:12px;min-height:52px;padding:12px 14px;width:100%;color-scheme:dark}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(217,121,62,.35)}
+[aria-invalid="true"]{border-color:var(--err)}
+fieldset[aria-invalid="true"]{border:0}
+.err{color:var(--err);font-size:15px;min-height:1.3em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chip span{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid #5a4838;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:#1A0E07;font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--ph-bg);outline-offset:3px}
+.nojs{color:var(--muted)}
+.js .nojs{display:none}
+
+.foot{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);font-size:15px}
+.foot-name{font-family:var(--display);font-size:1.4rem;color:var(--ink);margin-bottom:.3em}

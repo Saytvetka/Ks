@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1424">
+<title>Бронь · Компьютерный клуб · макет</title>
+<script>(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){if(!window.motionReady)r.classList.remove('js')},3000)})();</script>
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script><script src="form.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="plaque">Макет для <span class="ph">[вставить название]</span> · не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 26h8M16 21v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><span class="ph">[вставить название]</span></span></a>
+<nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="tarify.html">Тарифы и зоны</a><a href="bron.html" aria-current="page">Бронь</a></nav>
+<button class="icon-btn burger" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="menu-shade"></div>
+<aside class="menu-panel" id="menu" aria-hidden="true" aria-label="Меню">
+<button class="icon-btn close" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="tarify.html">Тарифы и зоны</a><a href="bron.html" aria-current="page">Бронь</a></nav>
+</aside>
+<main id="main">
+<div class="wrap">
+<div class="page-head"><span class="eyebrow">Бронь места</span><h1>Бронь</h1><p class="lead">Заполни форму, и клуб перезвонит, чтобы подтвердить бронь.</p></div>
+<form class="form" id="bron" novalidate>
+<fieldset><legend>Зона</legend><div class="chips"><label class="chip"><input type="radio" name="zone" value="Обычная" required><span>Обычная</span></label><label class="chip"><input type="radio" name="zone" value="VIP" required><span>VIP</span></label><label class="chip"><input type="radio" name="zone" value="Турнирная" required><span>Турнирная</span></label><label class="chip"><input type="radio" name="zone" value="Другое" required><span>Другое</span></label></div><p class="err" id="err-zone" role="alert"></p></fieldset>
+<div class="grid2">
+<div class="field"><label class="label" for="seats">Количество мест</label><select id="seats" name="seats" required><option value="">Выбрать</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select><p class="err" id="err-seats" role="alert"></p></div>
+<div class="field"><label class="label" for="date">Дата</label><input id="date" name="date" type="date" required><p class="err" id="err-date" role="alert"></p></div>
+<div class="field"><label class="label" for="time">Время</label><input id="time" name="time" type="time" required><p class="err" id="err-time" role="alert"></p></div>
+<div class="field"><label class="label" for="name">Имя</label><input id="name" name="name" autocomplete="given-name" required><p class="err" id="err-name" role="alert"></p></div>
+<div class="field"><label class="label" for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7"><p class="err" id="err-phone" role="alert"></p></div>
+</div>
+<div class="field"><label class="label" for="comment">Комментарий <span class="opt">(необязательно)</span></label><textarea id="comment" name="comment" rows="3"></textarea></div>
+<p class="nojs-note">Чтобы отправить бронь, включите JavaScript или позвоните: <span class="ph">[вставить телефон]</span>.</p>
+<div class="btns"><button class="btn" type="submit">Забронировать</button></div>
+</form>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span><span class="ph">[вставить название]</span> · <span class="ph">[вставить город]</span>, <span class="ph">[вставить адрес]</span></span>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="tarify.html">Тарифы и зоны</a><a href="bron.html">Бронь</a></nav>
+</div></footer>
+</body>
+</html>

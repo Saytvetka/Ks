@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Главная — Оптика — макет</title>
+<script>(function(){var r=document.documentElement;r.classList.add('js');if(!('CSSViewTransitionRule' in window))r.classList.add('no-vt');setTimeout(function(){if(!window.motionReady)r.classList.remove('js')},3000)})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script><script src="glasses.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="plaque">Макет сайта для оптики <span class="ph">[вставить название]</span> — не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="30" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17.5 9.5q2.5-2 5 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><span class="ph">[вставить название]</span></span></a>
+<nav class="nav" aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="opravy.html">Оправы и услуги</a><a href="zapis.html">Запись</a></nav>
+<button class="icon-btn burger" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="menu-shade"></div>
+<aside class="menu-panel" id="menu" aria-hidden="true" aria-label="Меню">
+<button class="icon-btn close" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<nav class="nav" aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="opravy.html">Оправы и услуги</a><a href="zapis.html">Запись</a></nav>
+</aside>
+<main id="main">
+<div class="opening"><div class="wrap opening-grid">
+<section class="hero" aria-labelledby="hero-title">
+<span class="eyebrow">Оптика · <span class="ph">[вставить город]</span></span>
+<h1 class="hero-title" id="hero-title"><span class="line"><span class="line-inner" style="--i:0">Оптика:</span></span><span class="line"><span class="line-inner" style="--i:1">очки</span></span><span class="line"><span class="line-inner" style="--i:2">и оправы</span></span></h1>
+<div class="hero-rule" aria-hidden="true"></div>
+<p class="lead"><span class="ph">[вставить название]</span> — <span class="ph">[вставить адрес]</span>.</p>
+<div class="btns"><a class="btn" href="zapis.html"><span class="u">Записаться</span></a><span class="btn ghost static">Телефон · <span class="ph">[вставить телефон]</span></span></div>
+</section>
+<div class="glasses-col"><div class="glasses-stick" data-glasses><svg class="glasses" viewBox="0 0 400 230" role="img" aria-label="Очки">
+<g class="temple tl" data-temple="l" transform="translate(48 92) rotate(-150) scale(.32 1)"><path d="M0 0 L116 5 Q132 7 136 28" /></g>
+<g class="temple tr" data-temple="r" transform="translate(352 92) scale(-1 1) rotate(-150) scale(.32 1)"><path d="M0 0 L116 5 Q132 7 136 28" /></g>
+<path class="lens" d="M58 92 Q58 78 74 76 L168 76 Q184 78 182 96 L176 136 Q170 166 134 166 L104 166 Q66 166 62 134 Z"/>
+<path class="lens" d="M342 92 Q342 78 326 76 L232 76 Q216 78 218 96 L224 136 Q230 166 266 166 L296 166 Q334 166 338 134 Z"/>
+<path class="glint" d="M78 92 L104 92 M228 92 L254 92"/>
+<path class="rim" d="M58 92 Q58 78 74 76 L168 76 Q184 78 182 96 L176 136 Q170 166 134 166 L104 166 Q66 166 62 134 Z"/>
+<path class="rim" d="M342 92 Q342 78 326 76 L232 76 Q216 78 218 96 L224 136 Q230 166 266 166 L296 166 Q334 166 338 134 Z"/>
+<path class="rim" d="M182 92 Q200 78 218 92"/>
+<path class="rim hinge" d="M44 86 L58 86 M342 86 L356 86"/>
+</svg></div></div>
+<section class="about reveal" aria-labelledby="about-title">
+<span class="eyebrow" id="about-title">Об оптике</span>
+<p class="about-text"><span class="ph">[вставить об оптике]</span></p>
+<dl class="facts reveal"><div><dt>Адрес</dt><dd><span class="ph">[вставить адрес]</span></dd></div><div><dt>Часы работы</dt><dd><span class="ph">[вставить часы работы]</span></dd></div><div><dt>Телефон</dt><dd><span class="ph">[вставить телефон]</span></dd></div></dl>
+</section>
+</div></div>
+
+<section class="section frames" id="opravy" aria-labelledby="frames-title" data-frames>
+<div class="wrap">
+<div class="section-head reveal"><span class="eyebrow">Бренды</span><h2 id="frames-title">Оправы</h2>
+<p class="muted">Бренды и цены — по наличию в салоне.</p></div>
+<ul class="cards cards-brand" data-stagger><li class="card" style="--i:0"><div class="frame-ph" aria-hidden="true"><span class="ph">[вставить фото оправы]</span></div><h3><span class="ph">[вставить бренд]</span></h3><p><span class="ph">[вставить, какие оправы]</span></p><p class="price"><span class="ph">[вставить цену]</span></p></li><li class="card" style="--i:1"><div class="frame-ph" aria-hidden="true"><span class="ph">[вставить фото оправы]</span></div><h3><span class="ph">[вставить бренд]</span></h3><p><span class="ph">[вставить, какие оправы]</span></p><p class="price"><span class="ph">[вставить цену]</span></p></li><li class="card" style="--i:2"><div class="frame-ph" aria-hidden="true"><span class="ph">[вставить фото оправы]</span></div><h3><span class="ph">[вставить бренд]</span></h3><p><span class="ph">[вставить, какие оправы]</span></p><p class="price"><span class="ph">[вставить цену]</span></p></li></ul>
+<div class="section-head reveal sub"><span class="eyebrow">В салоне</span><h2>Услуги</h2></div>
+<ul class="cards cards-service" data-stagger><li class="card" style="--i:0"><div class="card-num" aria-hidden="true">01</div><h3><span class="ph">[вставить услугу]</span></h3><p><span class="ph">[вставить описание]</span></p><p class="price"><span class="ph">[вставить цену]</span></p></li><li class="card" style="--i:1"><div class="card-num" aria-hidden="true">02</div><h3><span class="ph">[вставить услугу]</span></h3><p><span class="ph">[вставить описание]</span></p><p class="price"><span class="ph">[вставить цену]</span></p></li><li class="card" style="--i:2"><div class="card-num" aria-hidden="true">03</div><h3><span class="ph">[вставить услугу]</span></h3><p><span class="ph">[вставить описание]</span></p><p class="price"><span class="ph">[вставить цену]</span></p></li></ul>
+<a class="link" href="opravy.html">Все оправы и услуги</a>
+</div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-title"><div class="wrap">
+<div class="reveal"><span class="eyebrow">Запись</span><h2 id="cta-title">Запишитесь в оптику</h2>
+<p class="muted">Выберите, что нужно, день и время. Мы перезвоним и подтвердим.</p></div>
+<div class="btns reveal"><a class="btn" href="zapis.html"><span class="u">Записаться</span></a></div>
+</div></section>
+
+<section class="section contacts" aria-labelledby="contacts-title"><div class="wrap">
+<div class="reveal"><span class="eyebrow">Как найти</span><h2 id="contacts-title">Адрес и часы</h2></div>
+<div class="reveal"><dl>
+<div class="contact-row"><dt>Адрес</dt><dd><span class="ph">[вставить адрес]</span></dd></div>
+<div class="contact-row"><dt>Часы работы</dt><dd><span class="ph">[вставить часы работы]</span></dd></div>
+<div class="contact-row"><dt>Телефон</dt><dd><span class="ph">[вставить телефон]</span></dd></div>
+</dl><div class="btns contacts-btns"><a class="link" href="https://2gis.ru/" rel="noopener">Открыть в 2ГИС</a></div></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<span><span class="ph">[вставить название]</span> · <span class="ph">[вставить адрес]</span></span>
+<nav class="foot-nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="opravy.html">Оправы и услуги</a><a href="zapis.html">Запись</a></nav>
+</div></footer>
+</body>
+</html>

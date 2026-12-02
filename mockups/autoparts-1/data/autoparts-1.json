@@ -1,0 +1,20 @@
+{
+  "name": "",
+  "niche": "Магазин автозапчастей",
+  "city": "",
+  "address": "",
+  "phone": "",
+  "hours": "",
+  "rating": "",
+  "rating_count": "",
+  "source_card": "",
+  "site": "",
+  "about": [],
+  "categories": [],
+  "brands": [],
+  "prices": [],
+  "guarantee": "",
+  "delivery": "",
+  "reviews": [],
+  "colors": { "graphite": "#202428", "light": "#E8EBEE", "accent": "#E0412F", "from_signage": false }
+}

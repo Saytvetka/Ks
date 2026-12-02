@@ -1,0 +1,68 @@
+/* Анимации макета магазина автозапчастей. Анимируются только transform и opacity.
+   Движение включается классом .js на <html> (ставит строка в <head>) и выключается при prefers-reduced-motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: mo-fade-out .25s ease both; }
+  ::view-transition-new(root) { animation: mo-fade-in .25s ease both; }
+}
+@keyframes mo-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes mo-fade-out { from { opacity: 1 } to { opacity: 0 } }
+
+/* Линия загрузки: видна, только если страница грузится дольше 300 мс */
+.mo-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 100; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; pointer-events: none; }
+html.mo-loading .mo-progress { opacity: 1; transform: scaleX(.7); transition: transform 2s cubic-bezier(.1,.6,.2,1), opacity .2s; }
+html.mo-loaded .mo-progress { opacity: 0; transform: scaleX(1); transition: transform .2s, opacity .3s .2s; }
+
+/* Подчёркивание ссылок растёт слева направо */
+.mo-line { position: relative; }
+.mo-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mo-line::after { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) { .mo-line:hover::after, .mo-line:focus-visible::after, a:hover > .mo-line::after, a:focus-visible > .mo-line::after, button:hover > .mo-line::after, button:focus-visible > .mo-line::after { transform: scaleX(1); } }
+  .mo-press { transition: transform .12s ease; }
+  @media (hover: none) { .mo-press:active { transform: scale(.97); } }
+
+  html.js.mo-no-vt body { animation: mo-fade-in .25s ease both; }
+  html.js.mo-leaving body { opacity: 0; transition: opacity .25s ease; }
+
+  /* 1. Вход. Заголовок открывается по строкам из-под тонкой линии; вся анимация укладывается в 0,6 с:
+     строка едет 0,48 с, каждая следующая стартует на 0,06 с позже (до трёх строк). */
+  html.js .mo-lines .mo-row { overflow: hidden; padding-bottom: .1em; position: relative; }
+  html.js .mo-lines .mo-row > span { display: inline-block; transform: translateY(110%); animation: mo-rise .48s cubic-bezier(.23,1,.32,1) var(--mo-delay, 0s) both; }
+  html.js .mo-lines .mo-row::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .4;
+    transform: scaleX(0); transform-origin: 0 50%; animation: mo-rule .3s cubic-bezier(.23,1,.32,1) var(--mo-delay, 0s) both;
+  }
+  html.js .mo-lines .mo-row:nth-child(2) { --mo-delay: .06s; }
+  html.js .mo-lines .mo-row:nth-child(3) { --mo-delay: .12s; }
+
+  /* Появление блоков: проявление и сдвиг 20 px за 0,5 с, один раз */
+  html.js .mo-reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s cubic-bezier(.23,1,.32,1); }
+  html.js .mo-reveal.mo-in { opacity: 1; transform: none; }
+
+  /* 3. Плитки категорий: по очереди, шаг 60 мс (номер плитки — --i) */
+  html.js .mo-tiles > * { opacity: 0; transform: translateY(18px); }
+  html.js .mo-tiles.mo-in > * { opacity: 1; transform: none; transition: opacity .45s ease, transform .45s cubic-bezier(.23,1,.32,1); transition-delay: calc(var(--i, 0) * 60ms); }
+}
+@keyframes mo-rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes mo-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Меню на телефоне: панель справа, фон затемняется */
+.mo-menu { position: fixed; inset: 0; z-index: 60; visibility: hidden; }
+.mo-menu-shade { position: absolute; inset: 0; background: rgba(16,18,20,.6); opacity: 0; }
+.mo-menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 360px); transform: translateX(100%); overflow-y: auto; }
+.mo-menu.is-open { visibility: visible; }
+.mo-menu.is-open .mo-menu-shade { opacity: 1; }
+.mo-menu.is-open .mo-menu-panel { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mo-menu { transition: visibility 0s .3s; }
+  .mo-menu.is-open { transition: visibility 0s; }
+  .mo-menu-shade { transition: opacity .3s ease; }
+  .mo-menu-panel { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+}
+
+/* 2. Поршни. Положение задаёт motion.js из доли пути до блока «Категории»; без скрипта и при
+   «уменьшить движение» поршни стоят в исходном положении, нарисованном в разметке. */
+.mo-engine .pst, .mo-engine .rod, .mo-engine .crank-pin { will-change: transform; }

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись на массаж — Массажный кабинет</title>
+<meta name="description" content="Массажный кабинет: виды массажа, длительность, цены и запись.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span><mark class="ph">[вставить название]</mark></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="vidy-massazha.html">Виды массажа</a>
+      <a href="index.html#kontakty">Контакты</a>
+      <a class="btn btn-small" href="zapis.html" aria-current="page">Записаться</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="page-head">
+  <div class="wrap">
+    <h1>Запись на массаж</h1>
+  </div>
+</div>
+<div class="wrap form-wrap">
+  <div class="form-side">
+    <p>Выберите вид массажа и удобное время. Мы перезвоним, чтобы подтвердить запись.</p>
+    <p>Телефон: <mark class="ph">[вставить телефон]</mark><br>Часы работы: <mark class="ph">[вставить часы работы]</mark></p>
+  </div>
+  <form id="zapis-form" novalidate>
+    <fieldset class="field" data-field="service">
+      <legend>Вид массажа <span class="req">*</span></legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="service" value="service-1"><span><mark class="ph">[вставить услугу]</mark></span></label>
+        <label class="chip"><input type="radio" name="service" value="service-2"><span><mark class="ph">[вставить услугу]</mark></span></label>
+        <label class="chip"><input type="radio" name="service" value="service-3"><span><mark class="ph">[вставить услугу]</mark></span></label>
+        <label class="chip"><input type="radio" name="service" value="service-4"><span><mark class="ph">[вставить услугу]</mark></span></label>
+        <label class="chip"><input type="radio" name="service" value="service-5"><span><mark class="ph">[вставить услугу]</mark></span></label>
+        <label class="chip"><input type="radio" name="service" value="service-6"><span><mark class="ph">[вставить услугу]</mark></span></label>
+        <label class="chip"><input type="radio" name="service" value="ne-znayu"><span>Не знаю, подскажите</span></label>
+      </div>
+      <p class="err">Выберите вид массажа или «Не знаю».</p>
+    </fieldset>
+    <div class="row">
+      <div class="field" data-field="date">
+        <label class="lbl" for="f-date">Удобный день <span class="req">*</span></label>
+        <input type="date" id="f-date" name="date" required>
+        <p class="err">Выберите день, не раньше сегодняшнего.</p>
+      </div>
+      <div class="field" data-field="time">
+        <label class="lbl" for="f-time">Удобное время <span class="req">*</span></label>
+        <input type="time" id="f-time" name="time" step="900" required>
+        <p class="err">Укажите время.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field" data-field="name">
+        <label class="lbl" for="f-name">Имя <span class="req">*</span></label>
+        <input type="text" id="f-name" name="name" autocomplete="given-name" required>
+        <p class="err">Напишите, как к вам обращаться.</p>
+      </div>
+      <div class="field" data-field="phone">
+        <label class="lbl" for="f-phone">Телефон <span class="req">*</span></label>
+        <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required>
+        <p class="err">Номер должен содержать не меньше 10 цифр.</p>
+      </div>
+    </div>
+    <div>
+      <label class="lbl" for="f-comment">Комментарий</label>
+      <textarea id="f-comment" name="comment" maxlength="300"></textarea>
+      <p class="hint">Только про время и удобство: когда лучше позвонить, можно ли перенести.</p>
+    </div>
+    <div class="form-foot">
+      <button class="btn" type="submit">Отправить заявку</button>
+      <small>Нажимая кнопку, вы соглашаетесь на обратный звонок.</small>
+    </div>
+  </form>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span><mark class="ph">[вставить название]</mark></span>
+    <span><mark class="ph">[вставить адрес]</mark></span>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   'use strict';
   var box = document.querySelector('[data-glasses]');
   var frames = document.querySelector('[data-frames]');
-  if (!box || !frames || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!box || !frames || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var left = box.querySelector('[data-temple="l"]');
   var right = box.querySelector('[data-temple="r"]');
   // Открытые дужки уходят назад (укорочены), сложенные лежат за стёклами во всю длину.

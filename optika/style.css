@@ -160,7 +160,7 @@ html:not(.js) .nojs-note{display:block}
 .summary dd{margin:0;overflow-wrap:anywhere}
 
 /* меню на телефоне */
-.menu-shade{position:fixed;inset:0;background:rgba(15,20,28,.5);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s linear .35s;z-index:40}
+.menu-shade{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,20,28,.5);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s linear .35s;z-index:40}
 .menu-panel{position:fixed;top:0;right:0;bottom:0;width:min(86vw,360px);background:var(--bg);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s linear .35s;display:flex;flex-direction:column;padding:12px var(--gut) 24px}
 .menu-panel .close{align-self:flex-end}
 .menu-panel .nav{display:grid;margin-top:16px}
@@ -170,3 +170,5 @@ html:not(.js) .nojs-note{display:block}
 .menu-open .menu-panel{transform:none;visibility:visible;transition:transform .35s var(--ease)}
 .menu-open body{overflow:hidden}
 .eyebrow .ph{text-transform:none;letter-spacing:0}
+/* старые Safari без gap во flex: отступы через margin */
+@supports not (aspect-ratio:1){.btns>*,.chips>*{margin:0 10px 10px 0}.frame-ph{min-height:140px}}

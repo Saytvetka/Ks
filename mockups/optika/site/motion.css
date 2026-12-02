@@ -1,0 +1,32 @@
+/* Анимации. Работают только при классе .js на <html> и без «уменьшить движение». */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+
+  /* 1. Вход: строки заголовка выходят из-под тонкой линии за 0,6 с */
+  .js .hero-title .line-inner{animation:op-rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*.08s)}
+  .js .hero-rule{animation:op-rule .6s var(--ease) both}
+  @keyframes op-rise{from{transform:translateY(105%)}to{transform:none}}
+  @keyframes op-rule{from{transform:scaleX(0)}to{transform:none}}
+  .js .glasses{animation:op-fade .6s var(--ease) .2s both}
+  @keyframes op-fade{from{opacity:0}to{opacity:1}}
+
+  /* 3. Карточки: по очереди с шагом 80 мс, когда список входит в экран */
+  .js [data-stagger] .card{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+  .js [data-stagger].in .card{opacity:1;transform:none}
+
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  .btn .u::after,.link::after{transition:transform .3s var(--ease)}
+  @media (hover:hover){.btn:hover .u::after,.link:hover::after{transform:scaleX(1)}}
+  .btn{transition:transform .14s var(--ease)}
+  @media (hover:none){.btn:active,.icon-btn:active{transform:scale(.97)}}
+
+  /* запасной переход между страницами без View Transitions */
+  .js.no-vt body>*{animation:op-fade .25s var(--ease) both}
+  .js.no-vt.leaving body>*{opacity:0;transition:opacity .25s var(--ease)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

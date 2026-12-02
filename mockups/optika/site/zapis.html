@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Запись — Оптика — макет</title>
+<script>(function(){var r=document.documentElement;r.classList.add('js');if(!('CSSViewTransitionRule' in window))r.classList.add('no-vt');setTimeout(function(){if(!window.motionReady)r.classList.remove('js')},3000)})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script><script src="form.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="plaque">Макет сайта для оптики <span class="ph">[вставить название]</span> — не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="30" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17.5 9.5q2.5-2 5 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><span class="ph">[вставить название]</span></span></a>
+<nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="opravy.html">Оправы и услуги</a><a href="zapis.html" aria-current="page">Запись</a></nav>
+<button class="icon-btn burger" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="menu-shade"></div>
+<aside class="menu-panel" id="menu" aria-hidden="true" aria-label="Меню">
+<button class="icon-btn close" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="opravy.html">Оправы и услуги</a><a href="zapis.html" aria-current="page">Запись</a></nav>
+</aside>
+<main id="main">
+<div class="wrap">
+<div class="page-head"><span class="eyebrow">Оптика <span class="ph">[вставить название]</span></span><h1>Запись в оптику</h1>
+<p class="muted">Заполните форму — оптика перезвонит и подтвердит время.</p></div>
+<form class="form" id="zapis" novalidate>
+<fieldset><legend>Что нужно</legend><div class="chips"><label class="chip"><input type="radio" name="need" value="Подбор очков"><span>Подбор очков</span></label><label class="chip"><input type="radio" name="need" value="Линзы"><span>Линзы</span></label><label class="chip"><input type="radio" name="need" value="Ремонт"><span>Ремонт</span></label><label class="chip"><input type="radio" name="need" value="Другое"><span>Другое</span></label></div><p class="err" id="err-need" role="alert"></p></fieldset>
+<div class="row2">
+<div class="field"><label class="label" for="day">Удобный день</label><input id="day" name="day" type="date" required><p class="err" id="err-day" role="alert"></p></div>
+<div class="field"><label class="label" for="time">Удобное время</label><input id="time" name="time" type="time" step="900" required><p class="err" id="err-time" role="alert"></p></div>
+</div>
+<div class="field"><label class="label" for="name">Имя</label><input id="name" name="name" autocomplete="given-name" required><p class="err" id="err-name" role="alert"></p></div>
+<div class="field"><label class="label" for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="err-phone" role="alert"></p></div>
+<div class="field"><label class="label" for="comment">Комментарий <span class="opt">(необязательно)</span></label><textarea id="comment" name="comment" rows="3"></textarea></div>
+<p class="nojs-note">Чтобы записаться, включите JavaScript или позвоните: <span class="ph">[вставить телефон]</span>.</p>
+<div class="btns"><button class="btn" type="submit" disabled><span class="u">Записаться</span></button></div>
+</form>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<span><span class="ph">[вставить название]</span> · <span class="ph">[вставить адрес]</span></span>
+<nav class="foot-nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="opravy.html">Оправы и услуги</a><a href="zapis.html">Запись</a></nav>
+</div></footer>
+</body>
+</html>

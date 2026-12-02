@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1424">
+<title>Заявка принята · Компьютерный клуб · макет</title>
+<script>(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){if(!window.motionReady)r.classList.remove('js')},3000)})();</script>
+<link rel="stylesheet" href="style.css">
+<script src="motion.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="plaque">Макет для <span class="ph">[вставить название]</span> · не для публикации</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 26h8M16 21v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><span class="ph">[вставить название]</span></span></a>
+<nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="tarify.html">Тарифы и зоны</a><a href="bron.html">Бронь</a></nav>
+<button class="icon-btn burger" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="menu-shade"></div>
+<aside class="menu-panel" id="menu" aria-hidden="true" aria-label="Меню">
+<button class="icon-btn close" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="tarify.html">Тарифы и зоны</a><a href="bron.html">Бронь</a></nav>
+</aside>
+<main id="main">
+<div class="wrap">
+<div class="done">
+<span class="eyebrow">Бронь места</span>
+<h1>Заявка принята (макет)</h1>
+<div class="summary" id="summary"></div>
+<div class="btns"><a class="btn" href="index.html">На главную</a><a class="btn ghost" href="tarify.html">Тарифы и зоны</a></div>
+</div>
+</div>
+<script>(function(){try{var d=JSON.parse(sessionStorage.getItem('bron-last')||'null');if(!d)return;var box=document.getElementById('summary');[['Зона',d.zone],['Мест',d.seats],['Дата',d.date],['Время',d.time],['Имя',d.name],['Телефон',d.phone],['Комментарий',d.comment]].forEach(function(r){if(!r[1])return;var p=document.createElement('p');var b=document.createElement('span');b.textContent=r[0];p.appendChild(b);p.appendChild(document.createTextNode(r[1]));box.appendChild(p)})}catch(e){}})();</script>
+</main>
+<footer class="foot"><div class="wrap">
+<span><span class="ph">[вставить название]</span> · <span class="ph">[вставить город]</span>, <span class="ph">[вставить адрес]</span></span>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="tarify.html">Тарифы и зоны</a><a href="bron.html">Бронь</a></nav>
+</div></footer>
+</body>
+</html>
